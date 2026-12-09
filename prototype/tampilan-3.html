@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUROFIN - Tampilan 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+      colors: {
+        cream: { DEFAULT: '#FBF6EF', side: '#FFF7EA', soft: '#FBF3EA', line: '#F0E4D5', track: '#E8DFD0' },
+        brick: { DEFAULT: '#c2410c', dark: '#9a3412' },
+        ink: { DEFAULT: '#2A1F1A', soft: '#6B5B4E', mute: '#7A6D62' },
+        pos: '#15803D',
+        neg: '#B91C1C',
+        warn: '#8A4B12'
+      }
+    }
+  }
+}
+</script>
+<style>
+
+
+
+  body { font-family: 'DM Sans', sans-serif; }
+  .Kartu { background:#fff; border:1px solid #F0E4D5; border-radius:24px; box-shadow:0 4px 14px rgba(120,80,40,.06); }
+  .Grafik-Donat { background: conic-gradient(#c2410c 0 34.48%, #CA8A04 34.48% 63.22%, #15803D 63.22% 75.86%, #BE185D 75.86% 86.21%, #0E7490 86.21% 93.57%, #6D28D9 93.57% 100%); }
+  .Kolom-Input { width:100%; height:40px; border:1px solid #EBDDCB; background:#FBF3EA; border-radius:12px; padding:0 12px; font-size:12px; color:#2A1F1A; outline:none; }
+  .Kolom-Input:focus { border-color:#c2410c; }
+
+
+
+</style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+<div class="Halaman" data-page="dashboard" data-name="Halaman Dashboard" aria-label="Halaman Dashboard">
+<div class="Label-Halaman hidden sticky top-0 z-40 bg-slate-950/90 text-white text-[11px] font-bold px-4 py-1.5 border-b border-white/15 backdrop-blur flex items-center justify-between" data-name="Pemisah Judul Halaman" aria-label="Pemisah Judul Halaman"><span data-name="Teks Dashboard (Halaman 1/6)" aria-label="Teks Dashboard (Halaman 1/6)">Dashboard (Halaman 1/6)</span><span class="text-slate-400" data-name="Teks KUROFIN" aria-label="Teks KUROFIN">KUROFIN</span></div>
+<div class="flex min-h-screen" data-name="Bingkai Halaman" aria-label="Bingkai Halaman">
+  <aside class="w-[230px] shrink-0 bg-cream-side border-r border-[#F0E3D3] min-h-screen px-3.5 pt-[22px]" aria-label="Sidebar" data-name="Sidebar">
+    <div class="flex items-center gap-2.5 px-0 mb-[28px]" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+      <div class="w-[38px] h-[38px] rounded-full bg-brick text-white text-[13px] font-bold flex items-center justify-center" data-name="Logo KF" aria-label="Logo KF">KF</div>
+      <div class="leading-tight" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+        <div class="text-[13px] font-bold text-ink" data-name="Blok KUROFIN" aria-label="Blok KUROFIN">KUROFIN</div>
+        <div class="text-[11.5px] text-ink-mute" data-name="Blok Personal Finance" aria-label="Blok Personal Finance">Personal Finance</div>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-[6px]" aria-label="Menu Navigasi" data-name="Menu Navigasi">
+      <a href="#dashboard" data-go="dashboard" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold bg-brick text-white" data-name="Menu Dashboard" aria-label="Menu Dashboard">Dashboard</a>
+      <a href="#transaksi" data-go="transaksi" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Transaksi" aria-label="Menu Transaksi">Transaksi</a>
+      <a href="#kategori" data-go="kategori" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Kategori" aria-label="Menu Kategori">Kategori</a>
+      <a href="#batas-anggaran" data-go="batas-anggaran" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Batas Anggaran" aria-label="Menu Batas Anggaran">Batas Anggaran</a>
+      <a href="#laporan" data-go="laporan" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Laporan & Grafik" aria-label="Menu Laporan & Grafik">Laporan &amp; Grafik</a>
+      <a href="#database" data-go="database" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Database & Profil" aria-label="Menu Database & Profil">Database &amp; Profil</a>
+    </nav>
+  </aside>
+  <main class="flex-1 min-w-0 px-[30px] pt-[28px] pb-10" aria-label="Area Konten Utama" data-name="Area Konten Utama">
+    <div class="max-w-[990px]" data-name="Blok Ringkasan Keuangan Kelola" aria-label="Blok Ringkasan Keuangan Kelola">
+    <header class="flex items-start justify-between gap-4 mb-3.5" aria-label="Header Halaman" data-name="Header Halaman">
+      <div data-name="Blok Ringkasan Keuangan Kelola" aria-label="Blok Ringkasan Keuangan Kelola">
+        <h1 class="text-[26px] leading-8 font-bold text-ink" data-name="Judul Halaman Ringkasan Keuangan" aria-label="Judul Halaman Ringkasan Keuangan">Ringkasan Keuangan</h1>
+        <p class="text-[13px] text-ink-mute mt-0.5" data-name="Teks Kelola pemasukan, pengeluaran, dan" aria-label="Teks Kelola pemasukan, pengeluaran, dan">Kelola pemasukan, pengeluaran, dan anggaran pribadi secara offline.</p>
+      </div>
+      <button class="h-10 px-5 rounded-2xl bg-brick hover:bg-brick-dark text-white text-[13px] font-bold whitespace-nowrap mt-[5px]" data-name="Tombol + Catat Transaksi Baru" aria-label="Tombol + Catat Transaksi Baru">+ Catat Transaksi Baru</button>
+    </header>
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-[14px]" aria-label="Grid Kartu Ringkasan" data-name="Grid Kartu Ringkasan">
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Total Saldo Bersih" aria-label="Kartu Total Saldo Bersih">
+        <div class="flex items-center justify-between" data-name="Baris Total Saldo Bersih" aria-label="Baris Total Saldo Bersih">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Total Saldo Bersih" aria-label="Teks Total Saldo Bersih">Total Saldo Bersih</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABFUlEQVR4AcxUQQ5BMRAtiSvgCiJxBHYSW2zdwQmEtY0ziL0TWDgDcQYJVxDeqzamP9X4bQmZ1xltZ96fvEyr6su/nxI00cwaOAP3CJyQMwIckx2scDIBGkCMtZC0AByTBENz0oOvRAApqs1FQhLU5EGuWBLYmnsEMRogTRu1GOsIi4/ggv0UoxZzW8BHUMdhjAY2B+kvLXwEvJANf0/gG07b/YBBageh4VzmIOizCFAcTmw9hU7t4MZKIaQS7Ezx4nBy+8gllWCKIhvAN5wz7KtUAj7tfIHlcLIuseWSSsAaQUiCq7nZNT6LkwTvBCv7svLDtMAMJEFIMN79FAdc1ALDOyL7BLMvZBnfQWEtMLxDwP/Z8QAAAP//PAG6wQAAAAZJREFUAwApXUwxAi42CgAAAABJRU5ErkJggg==" alt="Ikon Dompet Saldo" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Dompet Saldo" aria-label="Ikon Dompet Saldo">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-ink" data-name="Blok Rp 8.150.000" aria-label="Blok Rp 8.150.000">Rp 8.150.000</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Total Pemasukan Rp" aria-label="Kartu Total Pemasukan Rp">
+        <div class="flex items-center justify-between" data-name="Baris Total Pemasukan" aria-label="Baris Total Pemasukan">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Total Pemasukan" aria-label="Teks Total Pemasukan">Total Pemasukan</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-pos" data-name="Blok Rp 12.500.000" aria-label="Blok Rp 12.500.000">Rp 12.500.000</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Total Pengeluaran Rp" aria-label="Kartu Total Pengeluaran Rp">
+        <div class="flex items-center justify-between" data-name="Baris Total Pengeluaran" aria-label="Baris Total Pengeluaran">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Total Pengeluaran" aria-label="Teks Total Pengeluaran">Total Pengeluaran</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70 -scale-y-100" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-neg" data-name="Blok Rp 4.350.000" aria-label="Blok Rp 4.350.000">Rp 4.350.000</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Saldo Bulan Ini" aria-label="Kartu Saldo Bulan Ini">
+        <div class="flex items-center justify-between" data-name="Baris Saldo Bulan Ini" aria-label="Baris Saldo Bulan Ini">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Saldo Bulan Ini" aria-label="Teks Saldo Bulan Ini">Saldo Bulan Ini</span>
+          <svg class="w-[17px] h-[17px] opacity-70" viewbox="0 0 24 24" fill="none" stroke="#2A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon" data-name="Ikon"><rect x="3" y="4.5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 2.5v4M16 2.5v4"></path></svg>
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-ink" data-name="Blok Rp 8.150.000" aria-label="Blok Rp 8.150.000">Rp 8.150.000</div>
+      </div>
+    </section>
+    <div class="mt-[14px] h-10 flex items-center px-4 rounded-xl bg-[#FEF3C7] border border-[#7A4A12] text-[13px] font-bold text-[#7A3E0E]" data-name="Kartu 1 batas anggaran" aria-label="Kartu 1 batas anggaran">1 batas anggaran terlampaui (Hiburan) dan 2 mendekati batas (Tagihan, Belanja).</div>
+    <div class="mt-[14px] grid grid-cols-1 lg:grid-cols-[600px_1fr] gap-4 items-start" data-name="Susunan Grid" aria-label="Susunan Grid">
+      <section class="Kartu p-[18px]" aria-label="Bagian Transaksi Terbaru (6 Terakhir)" data-name="Bagian Transaksi Terbaru (6 Terakhir)">
+        <div class="flex items-center justify-between" data-name="Susunan Baris" aria-label="Susunan Baris">
+          <h2 class="text-[14px] font-bold" data-name="Judul Kartu Transaksi Terbaru (6 Terakhir)" aria-label="Judul Kartu Transaksi Terbaru (6 Terakhir)">Transaksi Terbaru (6 Terakhir)</h2>
+          <a href="#transaksi" data-go="transaksi" class="h-8 px-3 inline-flex items-center rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Menu Lihat Semua Transaksi" aria-label="Menu Lihat Semua Transaksi">Lihat Semua Transaksi &rarr;</a>
+        </div>
+        <table class="w-full table-fixed mt-[14px] text-left" data-name="Tabel Data" aria-label="Tabel Data">
+          <colgroup data-name="Colgroup" aria-label="Colgroup"><col style="width:120px" data-name="Col" aria-label="Col"><col style="width:130px" data-name="Col" aria-label="Col"><col style="width:91px" data-name="Col" aria-label="Col"><col style="width:92px" data-name="Col" aria-label="Col"><col data-name="Col" aria-label="Col"></colgroup>
+          <thead data-name="Header Tabel" aria-label="Header Tabel">
+            <tr class="bg-cream-soft text-[11px] uppercase tracking-wide text-ink-soft font-bold" data-name="Baris Judul Kolom" aria-label="Baris Judul Kolom">
+              <th class="px-3 py-[11px] rounded-l-xl" data-name="Kolom Tanggal" aria-label="Kolom Tanggal">Tanggal</th><th class="px-3" data-name="Kolom Jenis" aria-label="Kolom Jenis">Jenis</th><th class="px-3" data-name="Kolom Kategori" aria-label="Kolom Kategori">Kategori</th><th class="px-3" data-name="Kolom Nominal" aria-label="Kolom Nominal">Nominal</th><th class="px-3 rounded-r-xl" data-name="Kolom Keterangan" aria-label="Kolom Keterangan">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody data-name="Isi Tabel" aria-label="Isi Tabel">
+            <tr class="border-b border-[#EFE3D3] last:border-0 align-middle" data-name="Baris 07/11/2026 Pemasukan Gaji" aria-label="Baris 07/11/2026 Pemasukan Gaji">
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel 07/11/2026" aria-label="Sel 07/11/2026">07/11/2026</td>
+              <td class="px-3 py-[10px]" data-name="Sel Pemasukan" aria-label="Sel Pemasukan"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#DCFCE7] text-pos text-[11.5px] font-bold" data-name="Badge Pemasukan" aria-label="Badge Pemasukan">Pemasukan</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] font-bold" data-name="Sel Gaji" aria-label="Sel Gaji">Gaji</td>
+              <td class="px-3 py-[10px] text-[13.5px]" data-name="Sel + Rp 12.500.000" aria-label="Sel + Rp 12.500.000"><span class="text-pos font-bold" data-name="Teks + Rp 12.500.000" aria-label="Teks + Rp 12.500.000">+ Rp 12.500.000</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel Gaji bulanan" aria-label="Sel Gaji bulanan">Gaji bulanan</td>
+            </tr>
+            <tr class="border-b border-[#EFE3D3] last:border-0 align-middle" data-name="Baris 06/11/2026 Pengeluaran" aria-label="Baris 06/11/2026 Pengeluaran">
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel 06/11/2026" aria-label="Sel 06/11/2026">06/11/2026</td>
+              <td class="px-3 py-[10px]" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] font-bold" data-name="Sel Belanja" aria-label="Sel Belanja">Belanja</td>
+              <td class="px-3 py-[10px] text-[13.5px]" data-name="Sel Rp 550.000" aria-label="Sel Rp 550.000"><span class="text-neg font-bold" data-name="Teks Rp 550.000" aria-label="Teks Rp 550.000">&minus; Rp 550.000</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel Kebutuhan dapur" aria-label="Sel Kebutuhan dapur">Kebutuhan dapur</td>
+            </tr>
+            <tr class="border-b border-[#EFE3D3] last:border-0 align-middle" data-name="Baris 06/11/2026 Pengeluaran" aria-label="Baris 06/11/2026 Pengeluaran">
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel 06/11/2026" aria-label="Sel 06/11/2026">06/11/2026</td>
+              <td class="px-3 py-[10px]" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] font-bold" data-name="Sel Makanan" aria-label="Sel Makanan">Makanan</td>
+              <td class="px-3 py-[10px] text-[13.5px]" data-name="Sel Rp 185.000" aria-label="Sel Rp 185.000"><span class="text-neg font-bold" data-name="Teks Rp 185.000" aria-label="Teks Rp 185.000">&minus; Rp 185.000</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel Makan malam keluarga" aria-label="Sel Makan malam keluarga">Makan malam keluarga</td>
+            </tr>
+            <tr class="border-b border-[#EFE3D3] last:border-0 align-middle" data-name="Baris 05/11/2026 Pengeluaran" aria-label="Baris 05/11/2026 Pengeluaran">
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel 05/11/2026" aria-label="Sel 05/11/2026">05/11/2026</td>
+              <td class="px-3 py-[10px]" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] font-bold" data-name="Sel Transportasi" aria-label="Sel Transportasi">Transportasi</td>
+              <td class="px-3 py-[10px] text-[13.5px]" data-name="Sel Rp 320.000" aria-label="Sel Rp 320.000"><span class="text-neg font-bold" data-name="Teks Rp 320.000" aria-label="Teks Rp 320.000">&minus; Rp 320.000</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel Bensin & parkir" aria-label="Sel Bensin & parkir">Bensin &amp; parkir</td>
+            </tr>
+            <tr class="border-b border-[#EFE3D3] last:border-0 align-middle" data-name="Baris 04/11/2026 Pengeluaran" aria-label="Baris 04/11/2026 Pengeluaran">
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel 04/11/2026" aria-label="Sel 04/11/2026">04/11/2026</td>
+              <td class="px-3 py-[10px]" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] font-bold" data-name="Sel Tagihan" aria-label="Sel Tagihan">Tagihan</td>
+              <td class="px-3 py-[10px] text-[13.5px]" data-name="Sel Rp 1.500.000" aria-label="Sel Rp 1.500.000"><span class="text-neg font-bold" data-name="Teks Rp 1.500.000" aria-label="Teks Rp 1.500.000">&minus; Rp 1.500.000</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel Listrik, internet, air" aria-label="Sel Listrik, internet, air">Listrik, internet, air</td>
+            </tr>
+            <tr class="border-b border-[#EFE3D3] last:border-0 align-middle" data-name="Baris 03/11/2026 Pengeluaran" aria-label="Baris 03/11/2026 Pengeluaran">
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel 03/11/2026" aria-label="Sel 03/11/2026">03/11/2026</td>
+              <td class="px-3 py-[10px]" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] font-bold" data-name="Sel Hiburan" aria-label="Sel Hiburan">Hiburan</td>
+              <td class="px-3 py-[10px] text-[13.5px]" data-name="Sel Rp 450.000" aria-label="Sel Rp 450.000"><span class="text-neg font-bold" data-name="Teks Rp 450.000" aria-label="Teks Rp 450.000">&minus; Rp 450.000</span></td>
+              <td class="px-3 py-[10px] text-[13.5px] text-ink-soft" data-name="Sel Langganan & nonton" aria-label="Sel Langganan & nonton">Langganan &amp; nonton</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="Kartu p-[18px]" aria-label="Bagian Pengeluaran per Kategori Nov" data-name="Bagian Pengeluaran per Kategori Nov">
+        <div class="flex items-center justify-between" data-name="Baris Pengeluaran per Kategori" aria-label="Baris Pengeluaran per Kategori">
+          <h2 class="text-[14px] font-bold" data-name="Judul Kartu Pengeluaran per Kategori" aria-label="Judul Kartu Pengeluaran per Kategori">Pengeluaran per Kategori</h2>
+          <span class="text-[12px] font-bold text-brick" data-name="Teks Nov 2026" aria-label="Teks Nov 2026">Nov 2026</span>
+        </div>
+        <div class="flex items-start gap-[18px] mt-[18px]" data-name="Susunan Baris" aria-label="Susunan Baris">
+          <div class="Grafik-Donat relative w-[142px] h-[142px] rounded-full shrink-0" data-name="Grafik Donat" aria-label="Grafik Donat">
+            <div class="absolute inset-[22px] rounded-full bg-white flex flex-col items-center justify-center text-[11px] font-bold text-ink-soft leading-snug" data-name="Kartu Total Rp 4,35" aria-label="Kartu Total Rp 4,35"><span data-name="Teks Total" aria-label="Teks Total">Total</span><span data-name="Teks Rp 4,35 jt" aria-label="Teks Rp 4,35 jt">Rp 4,35 jt</span></div>
+          </div>
+          <ul class="flex-1 min-w-0" data-name="Daftar Rincian Kategori" aria-label="Daftar Rincian Kategori">
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Tagihan Rp 1.500.000" aria-label="Item Tagihan Rp 1.500.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Tagihan" aria-label="Teks Tagihan"><span class="w-3 h-3 rounded-[3px]" style="background:#c2410c" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Tagihan</span><span class="font-bold text-ink" data-name="Teks Rp 1.500.000" aria-label="Teks Rp 1.500.000">Rp 1.500.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Makanan Rp 1.250.000" aria-label="Item Makanan Rp 1.250.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Makanan" aria-label="Teks Makanan"><span class="w-3 h-3 rounded-[3px]" style="background:#CA8A04" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Makanan</span><span class="font-bold text-ink" data-name="Teks Rp 1.250.000" aria-label="Teks Rp 1.250.000">Rp 1.250.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Belanja Rp 550.000" aria-label="Item Belanja Rp 550.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Belanja" aria-label="Teks Belanja"><span class="w-3 h-3 rounded-[3px]" style="background:#15803D" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Belanja</span><span class="font-bold text-ink" data-name="Teks Rp 550.000" aria-label="Teks Rp 550.000">Rp 550.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Hiburan Rp 450.000" aria-label="Item Hiburan Rp 450.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Hiburan" aria-label="Teks Hiburan"><span class="w-3 h-3 rounded-[3px]" style="background:#BE185D" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Hiburan</span><span class="font-bold text-ink" data-name="Teks Rp 450.000" aria-label="Teks Rp 450.000">Rp 450.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Transportasi Rp 320.000" aria-label="Item Transportasi Rp 320.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Transportasi" aria-label="Teks Transportasi"><span class="w-3 h-3 rounded-[3px]" style="background:#0E7490" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Transportasi</span><span class="font-bold text-ink" data-name="Teks Rp 320.000" aria-label="Teks Rp 320.000">Rp 320.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Kesehatan Rp 280.000" aria-label="Item Kesehatan Rp 280.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Kesehatan" aria-label="Teks Kesehatan"><span class="w-3 h-3 rounded-[3px]" style="background:#6D28D9" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Kesehatan</span><span class="font-bold text-ink" data-name="Teks Rp 280.000" aria-label="Teks Rp 280.000">Rp 280.000</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    </div>
+  </main>
+</div>
+
+
+</div>
+<div class="Halaman hidden" data-page="transaksi" data-name="Halaman Transaksi" aria-label="Halaman Transaksi">
+<div class="Label-Halaman hidden sticky top-0 z-40 bg-slate-950/90 text-white text-[11px] font-bold px-4 py-1.5 border-b border-white/15 backdrop-blur flex items-center justify-between" data-name="Pemisah Judul Halaman" aria-label="Pemisah Judul Halaman"><span data-name="Teks Transaksi (Halaman 2/6)" aria-label="Teks Transaksi (Halaman 2/6)">Transaksi (Halaman 2/6)</span><span class="text-slate-400" data-name="Teks KUROFIN" aria-label="Teks KUROFIN">KUROFIN</span></div>
+<div class="flex min-h-screen" data-name="Bingkai Halaman" aria-label="Bingkai Halaman">
+  <aside class="w-[230px] shrink-0 bg-cream-side border-r border-[#F0E3D3] min-h-screen px-3.5 pt-[22px]" aria-label="Sidebar" data-name="Sidebar">
+    <div class="flex items-center gap-2.5 px-0 mb-[28px]" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+      <div class="w-[38px] h-[38px] rounded-full bg-brick text-white text-[13px] font-bold flex items-center justify-center" data-name="Logo KF" aria-label="Logo KF">KF</div>
+      <div class="leading-tight" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+        <div class="text-[13px] font-bold text-ink" data-name="Blok KUROFIN" aria-label="Blok KUROFIN">KUROFIN</div>
+        <div class="text-[11.5px] text-ink-mute" data-name="Blok Personal Finance" aria-label="Blok Personal Finance">Personal Finance</div>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-[6px]" aria-label="Menu Navigasi" data-name="Menu Navigasi">
+      <a href="#dashboard" data-go="dashboard" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Dashboard" aria-label="Menu Dashboard">Dashboard</a>
+      <a href="#transaksi" data-go="transaksi" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold bg-brick text-white" data-name="Menu Transaksi" aria-label="Menu Transaksi">Transaksi</a>
+      <a href="#kategori" data-go="kategori" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Kategori" aria-label="Menu Kategori">Kategori</a>
+      <a href="#batas-anggaran" data-go="batas-anggaran" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Batas Anggaran" aria-label="Menu Batas Anggaran">Batas Anggaran</a>
+      <a href="#laporan" data-go="laporan" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Laporan & Grafik" aria-label="Menu Laporan & Grafik">Laporan &amp; Grafik</a>
+      <a href="#database" data-go="database" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Database & Profil" aria-label="Menu Database & Profil">Database &amp; Profil</a>
+    </nav>
+  </aside>
+  <main class="flex-1 min-w-0 px-[30px] pt-[28px] pb-10" aria-label="Area Konten Utama" data-name="Area Konten Utama">
+    <div class="max-w-[990px]" data-name="Blok Transaksi Cari, saring," aria-label="Blok Transaksi Cari, saring,">
+    <header class="flex items-start justify-between gap-4 mb-3.5" aria-label="Header Halaman" data-name="Header Halaman">
+      <div data-name="Blok Transaksi Cari, saring," aria-label="Blok Transaksi Cari, saring,">
+        <h1 class="text-[26px] leading-8 font-bold text-ink" data-name="Judul Halaman Transaksi" aria-label="Judul Halaman Transaksi">Transaksi</h1>
+        <p class="text-[13px] text-ink-mute mt-0.5" data-name="Teks Cari, saring, dan kelola seluruh" aria-label="Teks Cari, saring, dan kelola seluruh">Cari, saring, dan kelola seluruh catatan keuangan.</p>
+      </div>
+      <button class="h-10 px-5 rounded-2xl bg-brick hover:bg-brick-dark text-white text-[13px] font-bold whitespace-nowrap mt-[5px]" data-name="Tombol + Catat Transaksi Baru" aria-label="Tombol + Catat Transaksi Baru">+ Catat Transaksi Baru</button>
+    </header>
+    <section class="Kartu p-[18px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Grid Kartu Ringkasan" data-name="Grid Kartu Ringkasan">
+      <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Cari keterangan" aria-label="Label Cari keterangan">Cari keterangan<input type="text" placeholder="Ketik kata kunci" class="Kolom-Input mt-[5px] block placeholder:text-[#8C7F73]" data-name="Kolom Input Ketik kata kunci" aria-label="Kolom Input Ketik kata kunci"></label>
+      <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Jenis Semua Pemasukan Pengeluaran" aria-label="Label Jenis Semua Pemasukan Pengeluaran">Jenis<select class="Kolom-Input mt-[5px] block" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan Semua" aria-label="Pilihan Semua">Semua</option><option data-name="Pilihan Pemasukan" aria-label="Pilihan Pemasukan">Pemasukan</option><option data-name="Pilihan Pengeluaran" aria-label="Pilihan Pengeluaran">Pengeluaran</option></select></label>
+      <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Kategori Semua kategori Gaji Makanan" aria-label="Label Kategori Semua kategori Gaji Makanan">Kategori<select class="Kolom-Input mt-[5px] block" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan Semua kategori" aria-label="Pilihan Semua kategori">Semua kategori</option><option data-name="Pilihan Gaji" aria-label="Pilihan Gaji">Gaji</option><option data-name="Pilihan Makanan" aria-label="Pilihan Makanan">Makanan</option><option data-name="Pilihan Transportasi" aria-label="Pilihan Transportasi">Transportasi</option><option data-name="Pilihan Tagihan" aria-label="Pilihan Tagihan">Tagihan</option><option data-name="Pilihan Belanja" aria-label="Pilihan Belanja">Belanja</option><option data-name="Pilihan Hiburan" aria-label="Pilihan Hiburan">Hiburan</option><option data-name="Pilihan Kesehatan" aria-label="Pilihan Kesehatan">Kesehatan</option></select></label>
+      <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Periode November 2026 Oktober 2026" aria-label="Label Periode November 2026 Oktober 2026">Periode<select class="Kolom-Input mt-[5px] block" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan November 2026" aria-label="Pilihan November 2026">November 2026</option><option data-name="Pilihan Oktober 2026" aria-label="Pilihan Oktober 2026">Oktober 2026</option><option data-name="Pilihan September 2026" aria-label="Pilihan September 2026">September 2026</option></select></label>
+    </section>
+    <section class="Kartu p-[18px] mt-[14px]" aria-label="Bagian Tanggal Jenis Kategori Nominal" data-name="Bagian Tanggal Jenis Kategori Nominal">
+      <div class="overflow-x-auto" data-name="Blok Tanggal Jenis Kategori" aria-label="Blok Tanggal Jenis Kategori">
+      <table class="w-full text-left min-w-[760px]" data-name="Tabel Data" aria-label="Tabel Data">
+        <thead data-name="Header Tabel" aria-label="Header Tabel">
+          <tr class="bg-cream-soft text-[11px] uppercase tracking-wide text-ink-soft font-bold" data-name="Baris Judul Kolom" aria-label="Baris Judul Kolom">
+            <th class="px-3 py-[11px] rounded-l-xl" data-name="Kolom Tanggal" aria-label="Kolom Tanggal">Tanggal</th><th class="px-3" data-name="Kolom Jenis" aria-label="Kolom Jenis">Jenis</th><th class="px-3" data-name="Kolom Kategori" aria-label="Kolom Kategori">Kategori</th><th class="px-3" data-name="Kolom Nominal" aria-label="Kolom Nominal">Nominal</th><th class="px-3" data-name="Kolom Keterangan" aria-label="Kolom Keterangan">Keterangan</th><th class="px-3 rounded-r-xl" data-name="Kolom Aksi" aria-label="Kolom Aksi">Aksi</th>
+          </tr>
+        </thead>
+        <tbody data-name="Isi Tabel" aria-label="Isi Tabel">
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 07/11/2026 Pemasukan Gaji" aria-label="Baris 07/11/2026 Pemasukan Gaji">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 07/11/2026" aria-label="Sel 07/11/2026">07/11/2026</td>
+            <td class="px-3" data-name="Sel Pemasukan" aria-label="Sel Pemasukan"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#DCFCE7] text-pos text-[11.5px] font-bold" data-name="Badge Pemasukan" aria-label="Badge Pemasukan">Pemasukan</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Gaji" aria-label="Sel Gaji">Gaji</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel + Rp 12.500.000" aria-label="Sel + Rp 12.500.000"><span class="text-pos font-bold" data-name="Teks + Rp 12.500.000" aria-label="Teks + Rp 12.500.000">+ Rp 12.500.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Gaji bulanan" aria-label="Sel Gaji bulanan">Gaji bulanan</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 06/11/2026 Pengeluaran" aria-label="Baris 06/11/2026 Pengeluaran">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 06/11/2026" aria-label="Sel 06/11/2026">06/11/2026</td>
+            <td class="px-3" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Belanja" aria-label="Sel Belanja">Belanja</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel Rp 550.000" aria-label="Sel Rp 550.000"><span class="text-neg font-bold" data-name="Teks Rp 550.000" aria-label="Teks Rp 550.000">&minus; Rp 550.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Kebutuhan dapur" aria-label="Sel Kebutuhan dapur">Kebutuhan dapur</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 06/11/2026 Pengeluaran" aria-label="Baris 06/11/2026 Pengeluaran">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 06/11/2026" aria-label="Sel 06/11/2026">06/11/2026</td>
+            <td class="px-3" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Makanan" aria-label="Sel Makanan">Makanan</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel Rp 185.000" aria-label="Sel Rp 185.000"><span class="text-neg font-bold" data-name="Teks Rp 185.000" aria-label="Teks Rp 185.000">&minus; Rp 185.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Makan malam keluarga" aria-label="Sel Makan malam keluarga">Makan malam keluarga</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 05/11/2026 Pengeluaran" aria-label="Baris 05/11/2026 Pengeluaran">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 05/11/2026" aria-label="Sel 05/11/2026">05/11/2026</td>
+            <td class="px-3" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Transportasi" aria-label="Sel Transportasi">Transportasi</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel Rp 320.000" aria-label="Sel Rp 320.000"><span class="text-neg font-bold" data-name="Teks Rp 320.000" aria-label="Teks Rp 320.000">&minus; Rp 320.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Bensin & parkir" aria-label="Sel Bensin & parkir">Bensin &amp; parkir</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 04/11/2026 Pengeluaran" aria-label="Baris 04/11/2026 Pengeluaran">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 04/11/2026" aria-label="Sel 04/11/2026">04/11/2026</td>
+            <td class="px-3" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Tagihan" aria-label="Sel Tagihan">Tagihan</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel Rp 1.500.000" aria-label="Sel Rp 1.500.000"><span class="text-neg font-bold" data-name="Teks Rp 1.500.000" aria-label="Teks Rp 1.500.000">&minus; Rp 1.500.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Listrik, internet, air" aria-label="Sel Listrik, internet, air">Listrik, internet, air</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 03/11/2026 Pengeluaran" aria-label="Baris 03/11/2026 Pengeluaran">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 03/11/2026" aria-label="Sel 03/11/2026">03/11/2026</td>
+            <td class="px-3" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Hiburan" aria-label="Sel Hiburan">Hiburan</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel Rp 450.000" aria-label="Sel Rp 450.000"><span class="text-neg font-bold" data-name="Teks Rp 450.000" aria-label="Teks Rp 450.000">&minus; Rp 450.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Langganan & nonton" aria-label="Sel Langganan & nonton">Langganan &amp; nonton</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 02/11/2026 Pengeluaran" aria-label="Baris 02/11/2026 Pengeluaran">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 02/11/2026" aria-label="Sel 02/11/2026">02/11/2026</td>
+            <td class="px-3" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Kesehatan" aria-label="Sel Kesehatan">Kesehatan</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel Rp 280.000" aria-label="Sel Rp 280.000"><span class="text-neg font-bold" data-name="Teks Rp 280.000" aria-label="Teks Rp 280.000">&minus; Rp 280.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Vitamin & cek" aria-label="Sel Vitamin & cek">Vitamin &amp; cek rutin</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+          <tr class="border-b border-[#EFE3D3]" data-name="Baris 01/11/2026 Pengeluaran" aria-label="Baris 01/11/2026 Pengeluaran">
+            <td class="px-3 py-[15px] text-[13.5px] text-ink-soft" data-name="Sel 01/11/2026" aria-label="Sel 01/11/2026">01/11/2026</td>
+            <td class="px-3" data-name="Sel Pengeluaran" aria-label="Sel Pengeluaran"><span class="inline-block px-2.5 py-[3px] rounded-full bg-[#FEE2E2] text-neg text-[11.5px] font-bold" data-name="Badge Pengeluaran" aria-label="Badge Pengeluaran">Pengeluaran</span></td>
+            <td class="px-3 text-[14px] font-bold" data-name="Sel Makanan" aria-label="Sel Makanan">Makanan</td>
+            <td class="px-3 text-[13.5px]" data-name="Sel Rp 1.065.000" aria-label="Sel Rp 1.065.000"><span class="text-neg font-bold" data-name="Teks Rp 1.065.000" aria-label="Teks Rp 1.065.000">&minus; Rp 1.065.000</span></td>
+            <td class="px-3 text-[13.5px] text-ink-soft" data-name="Sel Belanja bulanan" aria-label="Sel Belanja bulanan">Belanja bulanan</td>
+            <td class="px-3" data-name="Sel Ubah Hapus" aria-label="Sel Ubah Hapus"><div class="flex gap-1.5" data-name="Baris Ubah Hapus" aria-label="Baris Ubah Hapus"><button class="h-[30px] px-3 rounded-full border border-[#EBDDCB] text-brick text-[11.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ubah" aria-label="Tombol Ubah">Ubah</button><button class="h-[30px] px-3 rounded-full border border-neg text-neg text-[11.5px] font-bold hover:bg-red-50" data-name="Tombol Hapus" aria-label="Tombol Hapus">Hapus</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="flex items-center justify-between mt-[14px]" data-name="Baris Menampilkan 8 dari" aria-label="Baris Menampilkan 8 dari">
+        <span class="text-[13px] text-ink-soft" data-name="Teks Menampilkan 8 dari 8 transaksi" aria-label="Teks Menampilkan 8 dari 8 transaksi">Menampilkan 8 dari 8 transaksi</span>
+        <div class="flex items-center gap-1.5" data-name="Baris 1" aria-label="Baris 1">
+          <button class="w-[30px] h-[30px] rounded-full border border-[#EBDDCB] text-[12px] text-ink-soft" data-name="Tombol" aria-label="Tombol">&lsaquo;</button>
+          <button class="w-[30px] h-[30px] rounded-full bg-brick text-white text-[12px] font-bold" data-name="Tombol 1" aria-label="Tombol 1">1</button>
+          <button class="w-[30px] h-[30px] rounded-full border border-[#EBDDCB] text-[12px] text-ink-soft" data-name="Tombol" aria-label="Tombol">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+</div>
+
+
+</div>
+<div class="Halaman hidden" data-page="kategori" data-name="Halaman Kategori" aria-label="Halaman Kategori">
+<div class="Label-Halaman hidden sticky top-0 z-40 bg-slate-950/90 text-white text-[11px] font-bold px-4 py-1.5 border-b border-white/15 backdrop-blur flex items-center justify-between" data-name="Pemisah Judul Halaman" aria-label="Pemisah Judul Halaman"><span data-name="Teks Kategori (Halaman 3/6)" aria-label="Teks Kategori (Halaman 3/6)">Kategori (Halaman 3/6)</span><span class="text-slate-400" data-name="Teks KUROFIN" aria-label="Teks KUROFIN">KUROFIN</span></div>
+<div class="flex min-h-screen" data-name="Bingkai Halaman" aria-label="Bingkai Halaman">
+  <aside class="w-[230px] shrink-0 bg-cream-side border-r border-[#F0E3D3] min-h-screen px-3.5 pt-[22px]" aria-label="Sidebar" data-name="Sidebar">
+    <div class="flex items-center gap-2.5 px-0 mb-[28px]" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+      <div class="w-[38px] h-[38px] rounded-full bg-brick text-white text-[13px] font-bold flex items-center justify-center" data-name="Logo KF" aria-label="Logo KF">KF</div>
+      <div class="leading-tight" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+        <div class="text-[13px] font-bold text-ink" data-name="Blok KUROFIN" aria-label="Blok KUROFIN">KUROFIN</div>
+        <div class="text-[11.5px] text-ink-mute" data-name="Blok Personal Finance" aria-label="Blok Personal Finance">Personal Finance</div>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-[6px]" aria-label="Menu Navigasi" data-name="Menu Navigasi">
+      <a href="#dashboard" data-go="dashboard" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Dashboard" aria-label="Menu Dashboard">Dashboard</a>
+      <a href="#transaksi" data-go="transaksi" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Transaksi" aria-label="Menu Transaksi">Transaksi</a>
+      <a href="#kategori" data-go="kategori" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold bg-brick text-white" data-name="Menu Kategori" aria-label="Menu Kategori">Kategori</a>
+      <a href="#batas-anggaran" data-go="batas-anggaran" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Batas Anggaran" aria-label="Menu Batas Anggaran">Batas Anggaran</a>
+      <a href="#laporan" data-go="laporan" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Laporan & Grafik" aria-label="Menu Laporan & Grafik">Laporan &amp; Grafik</a>
+      <a href="#database" data-go="database" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Database & Profil" aria-label="Menu Database & Profil">Database &amp; Profil</a>
+    </nav>
+  </aside>
+  <main class="flex-1 min-w-0 px-[30px] pt-[28px] pb-10" aria-label="Area Konten Utama" data-name="Area Konten Utama">
+    <div class="max-w-[990px]" data-name="Blok Kategori Kelompokkan" aria-label="Blok Kategori Kelompokkan">
+    <header class="flex items-start justify-between gap-4 mb-3.5" aria-label="Header Halaman" data-name="Header Halaman">
+      <div data-name="Blok Kategori Kelompokkan" aria-label="Blok Kategori Kelompokkan">
+        <h1 class="text-[26px] leading-8 font-bold text-ink" data-name="Judul Halaman Kategori" aria-label="Judul Halaman Kategori">Kategori</h1>
+        <p class="text-[13px] text-ink-mute mt-0.5" data-name="Teks Kelompokkan pemasukan dan pengeluara" aria-label="Teks Kelompokkan pemasukan dan pengeluara">Kelompokkan pemasukan dan pengeluaran berdasarkan kategori.</p>
+      </div>
+      <button class="h-10 px-5 rounded-2xl bg-brick hover:bg-brick-dark text-white text-[13px] font-bold whitespace-nowrap mt-[5px]" data-name="Tombol + Kategori Baru" aria-label="Tombol + Kategori Baru">+ Kategori Baru</button>
+    </header>
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-[14px]" aria-label="Grid Kartu Ringkasan" data-name="Grid Kartu Ringkasan">
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Total Kategori 7" aria-label="Kartu Total Kategori 7">
+        <div class="flex items-center justify-between" data-name="Baris Total Kategori" aria-label="Baris Total Kategori">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Total Kategori" aria-label="Teks Total Kategori">Total Kategori</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABFUlEQVR4AcxUQQ5BMRAtiSvgCiJxBHYSW2zdwQmEtY0ziL0TWDgDcQYJVxDeqzamP9X4bQmZ1xltZ96fvEyr6su/nxI00cwaOAP3CJyQMwIckx2scDIBGkCMtZC0AByTBENz0oOvRAApqs1FQhLU5EGuWBLYmnsEMRogTRu1GOsIi4/ggv0UoxZzW8BHUMdhjAY2B+kvLXwEvJANf0/gG07b/YBBageh4VzmIOizCFAcTmw9hU7t4MZKIaQS7Ezx4nBy+8gllWCKIhvAN5wz7KtUAj7tfIHlcLIuseWSSsAaQUiCq7nZNT6LkwTvBCv7svLDtMAMJEFIMN79FAdc1ALDOyL7BLMvZBnfQWEtMLxDwP/Z8QAAAP//PAG6wQAAAAZJREFUAwApXUwxAi42CgAAAABJRU5ErkJggg==" alt="Ikon Dompet Saldo" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Dompet Saldo" aria-label="Ikon Dompet Saldo">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-ink" data-name="Blok 7" aria-label="Blok 7">7</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Kategori Pemasukan 1" aria-label="Kartu Kategori Pemasukan 1">
+        <div class="flex items-center justify-between" data-name="Baris Kategori Pemasukan" aria-label="Baris Kategori Pemasukan">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Kategori Pemasukan" aria-label="Teks Kategori Pemasukan">Kategori Pemasukan</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-pos" data-name="Blok 1" aria-label="Blok 1">1</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Kategori Pengeluaran 6" aria-label="Kartu Kategori Pengeluaran 6">
+        <div class="flex items-center justify-between" data-name="Baris Kategori Pengeluaran" aria-label="Baris Kategori Pengeluaran">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Kategori Pengeluaran" aria-label="Teks Kategori Pengeluaran">Kategori Pengeluaran</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70 -scale-y-100" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-neg" data-name="Blok 6" aria-label="Blok 6">6</div>
+      </div>
+    </section>
+    <div class="mt-[15px] grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-4 items-start" data-name="Susunan Grid" aria-label="Susunan Grid">
+      <section class="Kartu p-[18px]" aria-label="Bagian Kategori Pemasukan Nov 2026" data-name="Bagian Kategori Pemasukan Nov 2026">
+        <div class="flex items-center justify-between" data-name="Baris Kategori Pemasukan Nov" aria-label="Baris Kategori Pemasukan Nov"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Kategori Pemasukan" aria-label="Judul Kartu Kategori Pemasukan">Kategori Pemasukan</h2><span class="text-[12px] font-bold text-brick" data-name="Teks Nov 2026" aria-label="Teks Nov 2026">Nov 2026</span></div>
+        <ul class="mt-2" data-name="Daftar Rincian Kategori" aria-label="Daftar Rincian Kategori">
+        <li class="py-3 border-b border-[#EFE3D3] last:border-0" data-name="Item Gaji Rp 12.500.000" aria-label="Item Gaji Rp 12.500.000">
+          <div class="flex items-center justify-between text-[14px]" data-name="Baris Gaji Rp 12.500.000" aria-label="Baris Gaji Rp 12.500.000"><span class="flex items-center gap-2.5 font-bold" data-name="Teks Gaji" aria-label="Teks Gaji"><span class="w-3 h-3 rounded-[3px]" style="background:#15803D" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Gaji</span><span class="font-bold text-pos" data-name="Teks Rp 12.500.000" aria-label="Teks Rp 12.500.000">Rp 12.500.000</span></div>
+          <div class="flex items-center gap-3 mt-2" data-name="Baris 1 transaksi" aria-label="Baris 1 transaksi"><div class="flex-1 h-1.5 rounded-full bg-cream-track overflow-hidden" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="h-full rounded-full" style="width:100%;background:#15803D" data-name="Blok Konten" aria-label="Blok Konten"></div></div><span class="text-[12px] text-ink-soft w-[88px] text-right" data-name="Teks 1 transaksi" aria-label="Teks 1 transaksi">1 transaksi</span></div>
+        </li>
+        </ul>
+      </section>
+      <section class="Kartu p-[18px]" aria-label="Bagian Kategori Pengeluaran Nov 2026" data-name="Bagian Kategori Pengeluaran Nov 2026">
+        <div class="flex items-center justify-between" data-name="Baris Kategori Pengeluaran Nov" aria-label="Baris Kategori Pengeluaran Nov"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Kategori Pengeluaran" aria-label="Judul Kartu Kategori Pengeluaran">Kategori Pengeluaran</h2><span class="text-[12px] font-bold text-brick" data-name="Teks Nov 2026" aria-label="Teks Nov 2026">Nov 2026</span></div>
+        <ul class="mt-2" data-name="Daftar Rincian Kategori" aria-label="Daftar Rincian Kategori">
+        <li class="py-3 border-b border-[#EFE3D3] last:border-0" data-name="Item Tagihan Rp 1.500.000" aria-label="Item Tagihan Rp 1.500.000">
+          <div class="flex items-center justify-between text-[14px]" data-name="Baris Tagihan Rp 1.500.000" aria-label="Baris Tagihan Rp 1.500.000"><span class="flex items-center gap-2.5 font-bold" data-name="Teks Tagihan" aria-label="Teks Tagihan"><span class="w-3 h-3 rounded-[3px]" style="background:#c2410c" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Tagihan</span><span class="font-bold text-neg" data-name="Teks Rp 1.500.000" aria-label="Teks Rp 1.500.000">Rp 1.500.000</span></div>
+          <div class="flex items-center gap-3 mt-2" data-name="Baris 1 transaksi" aria-label="Baris 1 transaksi"><div class="flex-1 h-1.5 rounded-full bg-cream-track overflow-hidden" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="h-full rounded-full" style="width:34.5%;background:#c2410c" data-name="Blok Konten" aria-label="Blok Konten"></div></div><span class="text-[12px] text-ink-soft w-[88px] text-right" data-name="Teks 1 transaksi" aria-label="Teks 1 transaksi">1 transaksi</span></div>
+        </li>
+        <li class="py-3 border-b border-[#EFE3D3] last:border-0" data-name="Item Makanan Rp 1.250.000" aria-label="Item Makanan Rp 1.250.000">
+          <div class="flex items-center justify-between text-[14px]" data-name="Baris Makanan Rp 1.250.000" aria-label="Baris Makanan Rp 1.250.000"><span class="flex items-center gap-2.5 font-bold" data-name="Teks Makanan" aria-label="Teks Makanan"><span class="w-3 h-3 rounded-[3px]" style="background:#CA8A04" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Makanan</span><span class="font-bold text-neg" data-name="Teks Rp 1.250.000" aria-label="Teks Rp 1.250.000">Rp 1.250.000</span></div>
+          <div class="flex items-center gap-3 mt-2" data-name="Baris 2 transaksi" aria-label="Baris 2 transaksi"><div class="flex-1 h-1.5 rounded-full bg-cream-track overflow-hidden" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="h-full rounded-full" style="width:28.7%;background:#CA8A04" data-name="Blok Konten" aria-label="Blok Konten"></div></div><span class="text-[12px] text-ink-soft w-[88px] text-right" data-name="Teks 2 transaksi" aria-label="Teks 2 transaksi">2 transaksi</span></div>
+        </li>
+        <li class="py-3 border-b border-[#EFE3D3] last:border-0" data-name="Item Belanja Rp 550.000" aria-label="Item Belanja Rp 550.000">
+          <div class="flex items-center justify-between text-[14px]" data-name="Baris Belanja Rp 550.000" aria-label="Baris Belanja Rp 550.000"><span class="flex items-center gap-2.5 font-bold" data-name="Teks Belanja" aria-label="Teks Belanja"><span class="w-3 h-3 rounded-[3px]" style="background:#15803D" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Belanja</span><span class="font-bold text-neg" data-name="Teks Rp 550.000" aria-label="Teks Rp 550.000">Rp 550.000</span></div>
+          <div class="flex items-center gap-3 mt-2" data-name="Baris 1 transaksi" aria-label="Baris 1 transaksi"><div class="flex-1 h-1.5 rounded-full bg-cream-track overflow-hidden" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="h-full rounded-full" style="width:12.6%;background:#15803D" data-name="Blok Konten" aria-label="Blok Konten"></div></div><span class="text-[12px] text-ink-soft w-[88px] text-right" data-name="Teks 1 transaksi" aria-label="Teks 1 transaksi">1 transaksi</span></div>
+        </li>
+        <li class="py-3 border-b border-[#EFE3D3] last:border-0" data-name="Item Hiburan Rp 450.000" aria-label="Item Hiburan Rp 450.000">
+          <div class="flex items-center justify-between text-[14px]" data-name="Baris Hiburan Rp 450.000" aria-label="Baris Hiburan Rp 450.000"><span class="flex items-center gap-2.5 font-bold" data-name="Teks Hiburan" aria-label="Teks Hiburan"><span class="w-3 h-3 rounded-[3px]" style="background:#BE185D" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Hiburan</span><span class="font-bold text-neg" data-name="Teks Rp 450.000" aria-label="Teks Rp 450.000">Rp 450.000</span></div>
+          <div class="flex items-center gap-3 mt-2" data-name="Baris 1 transaksi" aria-label="Baris 1 transaksi"><div class="flex-1 h-1.5 rounded-full bg-cream-track overflow-hidden" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="h-full rounded-full" style="width:10.3%;background:#BE185D" data-name="Blok Konten" aria-label="Blok Konten"></div></div><span class="text-[12px] text-ink-soft w-[88px] text-right" data-name="Teks 1 transaksi" aria-label="Teks 1 transaksi">1 transaksi</span></div>
+        </li>
+        <li class="py-3 border-b border-[#EFE3D3] last:border-0" data-name="Item Transportasi Rp 320.000" aria-label="Item Transportasi Rp 320.000">
+          <div class="flex items-center justify-between text-[14px]" data-name="Baris Transportasi Rp 320.000" aria-label="Baris Transportasi Rp 320.000"><span class="flex items-center gap-2.5 font-bold" data-name="Teks Transportasi" aria-label="Teks Transportasi"><span class="w-3 h-3 rounded-[3px]" style="background:#0E7490" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Transportasi</span><span class="font-bold text-neg" data-name="Teks Rp 320.000" aria-label="Teks Rp 320.000">Rp 320.000</span></div>
+          <div class="flex items-center gap-3 mt-2" data-name="Baris 1 transaksi" aria-label="Baris 1 transaksi"><div class="flex-1 h-1.5 rounded-full bg-cream-track overflow-hidden" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="h-full rounded-full" style="width:7.4%;background:#0E7490" data-name="Blok Konten" aria-label="Blok Konten"></div></div><span class="text-[12px] text-ink-soft w-[88px] text-right" data-name="Teks 1 transaksi" aria-label="Teks 1 transaksi">1 transaksi</span></div>
+        </li>
+        <li class="py-3 border-b border-[#EFE3D3] last:border-0" data-name="Item Kesehatan Rp 280.000" aria-label="Item Kesehatan Rp 280.000">
+          <div class="flex items-center justify-between text-[14px]" data-name="Baris Kesehatan Rp 280.000" aria-label="Baris Kesehatan Rp 280.000"><span class="flex items-center gap-2.5 font-bold" data-name="Teks Kesehatan" aria-label="Teks Kesehatan"><span class="w-3 h-3 rounded-[3px]" style="background:#6D28D9" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Kesehatan</span><span class="font-bold text-neg" data-name="Teks Rp 280.000" aria-label="Teks Rp 280.000">Rp 280.000</span></div>
+          <div class="flex items-center gap-3 mt-2" data-name="Baris 1 transaksi" aria-label="Baris 1 transaksi"><div class="flex-1 h-1.5 rounded-full bg-cream-track overflow-hidden" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="h-full rounded-full" style="width:6.4%;background:#6D28D9" data-name="Blok Konten" aria-label="Blok Konten"></div></div><span class="text-[12px] text-ink-soft w-[88px] text-right" data-name="Teks 1 transaksi" aria-label="Teks 1 transaksi">1 transaksi</span></div>
+        </li>
+        </ul>
+      </section>
+    </div>
+    </div>
+  </main>
+</div>
+
+
+</div>
+<div class="Halaman hidden" data-page="batas-anggaran" data-name="Halaman Batas Anggaran" aria-label="Halaman Batas Anggaran">
+<div class="Label-Halaman hidden sticky top-0 z-40 bg-slate-950/90 text-white text-[11px] font-bold px-4 py-1.5 border-b border-white/15 backdrop-blur flex items-center justify-between" data-name="Pemisah Judul Halaman" aria-label="Pemisah Judul Halaman"><span data-name="Teks Batas Anggaran (Halaman 4/6)" aria-label="Teks Batas Anggaran (Halaman 4/6)">Batas Anggaran (Halaman 4/6)</span><span class="text-slate-400" data-name="Teks KUROFIN" aria-label="Teks KUROFIN">KUROFIN</span></div>
+<div class="flex min-h-screen" data-name="Bingkai Halaman" aria-label="Bingkai Halaman">
+  <aside class="w-[230px] shrink-0 bg-cream-side border-r border-[#F0E3D3] min-h-screen px-3.5 pt-[22px]" aria-label="Sidebar" data-name="Sidebar">
+    <div class="flex items-center gap-2.5 px-0 mb-[28px]" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+      <div class="w-[38px] h-[38px] rounded-full bg-brick text-white text-[13px] font-bold flex items-center justify-center" data-name="Logo KF" aria-label="Logo KF">KF</div>
+      <div class="leading-tight" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+        <div class="text-[13px] font-bold text-ink" data-name="Blok KUROFIN" aria-label="Blok KUROFIN">KUROFIN</div>
+        <div class="text-[11.5px] text-ink-mute" data-name="Blok Personal Finance" aria-label="Blok Personal Finance">Personal Finance</div>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-[6px]" aria-label="Menu Navigasi" data-name="Menu Navigasi">
+      <a href="#dashboard" data-go="dashboard" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Dashboard" aria-label="Menu Dashboard">Dashboard</a>
+      <a href="#transaksi" data-go="transaksi" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Transaksi" aria-label="Menu Transaksi">Transaksi</a>
+      <a href="#kategori" data-go="kategori" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Kategori" aria-label="Menu Kategori">Kategori</a>
+      <a href="#batas-anggaran" data-go="batas-anggaran" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold bg-brick text-white" data-name="Menu Batas Anggaran" aria-label="Menu Batas Anggaran">Batas Anggaran</a>
+      <a href="#laporan" data-go="laporan" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Laporan & Grafik" aria-label="Menu Laporan & Grafik">Laporan &amp; Grafik</a>
+      <a href="#database" data-go="database" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Database & Profil" aria-label="Menu Database & Profil">Database &amp; Profil</a>
+    </nav>
+  </aside>
+  <main class="flex-1 min-w-0 px-[30px] pt-[28px] pb-10" aria-label="Area Konten Utama" data-name="Area Konten Utama">
+    <div class="max-w-[990px]" data-name="Blok Batas Anggaran Pantau" aria-label="Blok Batas Anggaran Pantau">
+    <header class="flex items-start justify-between gap-4 mb-3.5" aria-label="Header Halaman" data-name="Header Halaman">
+      <div data-name="Blok Batas Anggaran Pantau" aria-label="Blok Batas Anggaran Pantau">
+        <h1 class="text-[26px] leading-8 font-bold text-ink" data-name="Judul Halaman Batas Anggaran" aria-label="Judul Halaman Batas Anggaran">Batas Anggaran</h1>
+        <p class="text-[13px] text-ink-mute mt-0.5" data-name="Teks Pantau pemakaian anggaran tiap" aria-label="Teks Pantau pemakaian anggaran tiap">Pantau pemakaian anggaran tiap kategori bulan ini.</p>
+      </div>
+      <button class="h-10 px-4 rounded-2xl bg-brick hover:bg-brick-dark text-white text-[13px] font-bold whitespace-nowrap mt-[5px]" data-name="Tombol + Batas Baru" aria-label="Tombol + Batas Baru">+ Batas Baru</button>
+    </header>
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-[14px]" aria-label="Grid Kartu Ringkasan" data-name="Grid Kartu Ringkasan">
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Total Batas Rp" aria-label="Kartu Total Batas Rp">
+        <div class="flex items-center justify-between" data-name="Baris Total Batas" aria-label="Baris Total Batas">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Total Batas" aria-label="Teks Total Batas">Total Batas</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABFUlEQVR4AcxUQQ5BMRAtiSvgCiJxBHYSW2zdwQmEtY0ziL0TWDgDcQYJVxDeqzamP9X4bQmZ1xltZ96fvEyr6su/nxI00cwaOAP3CJyQMwIckx2scDIBGkCMtZC0AByTBENz0oOvRAApqs1FQhLU5EGuWBLYmnsEMRogTRu1GOsIi4/ggv0UoxZzW8BHUMdhjAY2B+kvLXwEvJANf0/gG07b/YBBageh4VzmIOizCFAcTmw9hU7t4MZKIaQS7Ezx4nBy+8gllWCKIhvAN5wz7KtUAj7tfIHlcLIuseWSSsAaQUiCq7nZNT6LkwTvBCv7svLDtMAMJEFIMN79FAdc1ALDOyL7BLMvZBnfQWEtMLxDwP/Z8QAAAP//PAG6wQAAAAZJREFUAwApXUwxAi42CgAAAABJRU5ErkJggg==" alt="Ikon Dompet Saldo" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Dompet Saldo" aria-label="Ikon Dompet Saldo">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-ink" data-name="Blok Rp 5.600.000" aria-label="Blok Rp 5.600.000">Rp 5.600.000</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Terpakai Rp 4.350.000" aria-label="Kartu Terpakai Rp 4.350.000">
+        <div class="flex items-center justify-between" data-name="Baris Terpakai" aria-label="Baris Terpakai">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Terpakai" aria-label="Teks Terpakai">Terpakai</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70 -scale-y-100" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-neg" data-name="Blok Rp 4.350.000 (78%)" aria-label="Blok Rp 4.350.000 (78%)">Rp 4.350.000 (78%)</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Sisa Rp 1.250.000" aria-label="Kartu Sisa Rp 1.250.000">
+        <div class="flex items-center justify-between" data-name="Baris Sisa" aria-label="Baris Sisa">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Sisa" aria-label="Teks Sisa">Sisa</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-pos" data-name="Blok Rp 1.250.000" aria-label="Blok Rp 1.250.000">Rp 1.250.000</div>
+      </div>
+    </section>
+    <div class="mt-[15px] grid grid-cols-1 lg:grid-cols-[1fr_1fr_330px] gap-[15px] items-start" data-name="Susunan Grid" aria-label="Susunan Grid">
+      <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-[15px]" data-name="Susunan Grid" aria-label="Susunan Grid">
+      <section class="Kartu px-[18px] py-[18px]" aria-label="Bagian Makanan Aman Rp 1.250.000" data-name="Bagian Makanan Aman Rp 1.250.000">
+        <div class="flex items-center justify-between" data-name="Baris Makanan Aman" aria-label="Baris Makanan Aman"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Makanan" aria-label="Judul Kartu Makanan">Makanan</h2><span class="px-2.5 py-[3px] rounded-full text-[11.5px] font-bold bg-[#DCFCE7] text-[#166534]" data-name="Badge Aman" aria-label="Badge Aman">Aman</span></div>
+        <p class="mt-2.5 text-[13px] text-ink" data-name="Teks Rp 1.250.000 dari Rp 2.000.000" aria-label="Teks Rp 1.250.000 dari Rp 2.000.000">Rp 1.250.000 dari Rp 2.000.000</p>
+        <div class="mt-2.5 h-2 rounded-full bg-cream-track overflow-hidden" data-name="Batang Progres" aria-label="Batang Progres"><div class="h-full rounded-full" style="width:62%;background:#15803D" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+        <div class="mt-2 flex items-center justify-between text-[13px]" data-name="Baris 62% Rp 750.000" aria-label="Baris 62% Rp 750.000"><span class="font-bold" data-name="Teks 62%" aria-label="Teks 62%">62%</span><span class="text-ink-soft" data-name="Teks Rp 750.000 tersisa" aria-label="Teks Rp 750.000 tersisa">Rp 750.000 tersisa</span></div>
+      </section>
+      <section class="Kartu px-[18px] py-[18px]" aria-label="Bagian Transportasi Aman Rp 320.000" data-name="Bagian Transportasi Aman Rp 320.000">
+        <div class="flex items-center justify-between" data-name="Baris Transportasi Aman" aria-label="Baris Transportasi Aman"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Transportasi" aria-label="Judul Kartu Transportasi">Transportasi</h2><span class="px-2.5 py-[3px] rounded-full text-[11.5px] font-bold bg-[#DCFCE7] text-[#166534]" data-name="Badge Aman" aria-label="Badge Aman">Aman</span></div>
+        <p class="mt-2.5 text-[13px] text-ink" data-name="Teks Rp 320.000 dari Rp 500.000" aria-label="Teks Rp 320.000 dari Rp 500.000">Rp 320.000 dari Rp 500.000</p>
+        <div class="mt-2.5 h-2 rounded-full bg-cream-track overflow-hidden" data-name="Batang Progres" aria-label="Batang Progres"><div class="h-full rounded-full" style="width:64%;background:#15803D" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+        <div class="mt-2 flex items-center justify-between text-[13px]" data-name="Baris 64% Rp 180.000" aria-label="Baris 64% Rp 180.000"><span class="font-bold" data-name="Teks 64%" aria-label="Teks 64%">64%</span><span class="text-ink-soft" data-name="Teks Rp 180.000 tersisa" aria-label="Teks Rp 180.000 tersisa">Rp 180.000 tersisa</span></div>
+      </section>
+      <section class="Kartu px-[18px] py-[18px]" aria-label="Bagian Hiburan Melebihi Rp 450.000" data-name="Bagian Hiburan Melebihi Rp 450.000">
+        <div class="flex items-center justify-between" data-name="Baris Hiburan Melebihi" aria-label="Baris Hiburan Melebihi"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Hiburan" aria-label="Judul Kartu Hiburan">Hiburan</h2><span class="px-2.5 py-[3px] rounded-full text-[11.5px] font-bold bg-[#FEE2E2] text-neg" data-name="Badge Melebihi" aria-label="Badge Melebihi">Melebihi</span></div>
+        <p class="mt-2.5 text-[13px] text-ink" data-name="Teks Rp 450.000 dari Rp 400.000" aria-label="Teks Rp 450.000 dari Rp 400.000">Rp 450.000 dari Rp 400.000</p>
+        <div class="mt-2.5 h-2 rounded-full bg-cream-track overflow-hidden" data-name="Batang Progres" aria-label="Batang Progres"><div class="h-full rounded-full" style="width:100%;background:#B91C1C" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+        <div class="mt-2 flex items-center justify-between text-[13px]" data-name="Baris 112% Rp 50.000" aria-label="Baris 112% Rp 50.000"><span class="font-bold" data-name="Teks 112%" aria-label="Teks 112%">112%</span><span class="text-ink-soft" data-name="Teks Rp 50.000 melebihi" aria-label="Teks Rp 50.000 melebihi">Rp 50.000 melebihi</span></div>
+      </section>
+      <section class="Kartu px-[18px] py-[18px]" aria-label="Bagian Tagihan Waspada Rp 1.500.000" data-name="Bagian Tagihan Waspada Rp 1.500.000">
+        <div class="flex items-center justify-between" data-name="Baris Tagihan Waspada" aria-label="Baris Tagihan Waspada"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Tagihan" aria-label="Judul Kartu Tagihan">Tagihan</h2><span class="px-2.5 py-[3px] rounded-full text-[11.5px] font-bold bg-[#FEF3C7] text-[#854D0E]" data-name="Badge Waspada" aria-label="Badge Waspada">Waspada</span></div>
+        <p class="mt-2.5 text-[13px] text-ink" data-name="Teks Rp 1.500.000 dari Rp 1.600.000" aria-label="Teks Rp 1.500.000 dari Rp 1.600.000">Rp 1.500.000 dari Rp 1.600.000</p>
+        <div class="mt-2.5 h-2 rounded-full bg-cream-track overflow-hidden" data-name="Batang Progres" aria-label="Batang Progres"><div class="h-full rounded-full" style="width:94%;background:#8A4B12" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+        <div class="mt-2 flex items-center justify-between text-[13px]" data-name="Baris 94% Rp 100.000" aria-label="Baris 94% Rp 100.000"><span class="font-bold" data-name="Teks 94%" aria-label="Teks 94%">94%</span><span class="text-ink-soft" data-name="Teks Rp 100.000 tersisa" aria-label="Teks Rp 100.000 tersisa">Rp 100.000 tersisa</span></div>
+      </section>
+      <section class="Kartu px-[18px] py-[18px]" aria-label="Bagian Kesehatan Aman Rp 280.000" data-name="Bagian Kesehatan Aman Rp 280.000">
+        <div class="flex items-center justify-between" data-name="Baris Kesehatan Aman" aria-label="Baris Kesehatan Aman"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Kesehatan" aria-label="Judul Kartu Kesehatan">Kesehatan</h2><span class="px-2.5 py-[3px] rounded-full text-[11.5px] font-bold bg-[#DCFCE7] text-[#166534]" data-name="Badge Aman" aria-label="Badge Aman">Aman</span></div>
+        <p class="mt-2.5 text-[13px] text-ink" data-name="Teks Rp 280.000 dari Rp 500.000" aria-label="Teks Rp 280.000 dari Rp 500.000">Rp 280.000 dari Rp 500.000</p>
+        <div class="mt-2.5 h-2 rounded-full bg-cream-track overflow-hidden" data-name="Batang Progres" aria-label="Batang Progres"><div class="h-full rounded-full" style="width:56%;background:#15803D" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+        <div class="mt-2 flex items-center justify-between text-[13px]" data-name="Baris 56% Rp 220.000" aria-label="Baris 56% Rp 220.000"><span class="font-bold" data-name="Teks 56%" aria-label="Teks 56%">56%</span><span class="text-ink-soft" data-name="Teks Rp 220.000 tersisa" aria-label="Teks Rp 220.000 tersisa">Rp 220.000 tersisa</span></div>
+      </section>
+      <section class="Kartu px-[18px] py-[18px]" aria-label="Bagian Belanja Waspada Rp 550.000" data-name="Bagian Belanja Waspada Rp 550.000">
+        <div class="flex items-center justify-between" data-name="Baris Belanja Waspada" aria-label="Baris Belanja Waspada"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Belanja" aria-label="Judul Kartu Belanja">Belanja</h2><span class="px-2.5 py-[3px] rounded-full text-[11.5px] font-bold bg-[#FEF3C7] text-[#854D0E]" data-name="Badge Waspada" aria-label="Badge Waspada">Waspada</span></div>
+        <p class="mt-2.5 text-[13px] text-ink" data-name="Teks Rp 550.000 dari Rp 600.000" aria-label="Teks Rp 550.000 dari Rp 600.000">Rp 550.000 dari Rp 600.000</p>
+        <div class="mt-2.5 h-2 rounded-full bg-cream-track overflow-hidden" data-name="Batang Progres" aria-label="Batang Progres"><div class="h-full rounded-full" style="width:92%;background:#8A4B12" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+        <div class="mt-2 flex items-center justify-between text-[13px]" data-name="Baris 92% Rp 50.000" aria-label="Baris 92% Rp 50.000"><span class="font-bold" data-name="Teks 92%" aria-label="Teks 92%">92%</span><span class="text-ink-soft" data-name="Teks Rp 50.000 tersisa" aria-label="Teks Rp 50.000 tersisa">Rp 50.000 tersisa</span></div>
+      </section>
+      </div>
+      <section class="Kartu p-[18px]" aria-label="Bagian Atur Batas Baru" data-name="Bagian Atur Batas Baru">
+        <h2 class="text-[14px] font-bold mt-1" data-name="Judul Kartu Atur Batas Baru" aria-label="Judul Kartu Atur Batas Baru">Atur Batas Baru</h2>
+        <div class="mt-5 space-y-[14px]" data-name="Blok Kategori Kesehatan Makanan" aria-label="Blok Kategori Kesehatan Makanan">
+          <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Kategori Kesehatan Makanan Transportas" aria-label="Label Kategori Kesehatan Makanan Transportas">Kategori<select class="Kolom-Input mt-[5px] block h-10" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan Kesehatan" aria-label="Pilihan Kesehatan">Kesehatan</option><option data-name="Pilihan Makanan" aria-label="Pilihan Makanan">Makanan</option><option data-name="Pilihan Transportasi" aria-label="Pilihan Transportasi">Transportasi</option><option data-name="Pilihan Hiburan" aria-label="Pilihan Hiburan">Hiburan</option><option data-name="Pilihan Tagihan" aria-label="Pilihan Tagihan">Tagihan</option><option data-name="Pilihan Belanja" aria-label="Pilihan Belanja">Belanja</option></select></label>
+          <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Batas per bulan (Rp)" aria-label="Label Batas per bulan (Rp)">Batas per bulan (Rp)<input type="text" value="500000" class="Kolom-Input mt-[5px] block h-10 text-[13px]" data-name="Kolom Input 500000" aria-label="Kolom Input 500000"></label>
+          <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Peringatan di (%)" aria-label="Label Peringatan di (%)">Peringatan di (%)<input type="text" value="80" class="Kolom-Input mt-[5px] block h-10 text-[13px]" data-name="Kolom Input 80" aria-label="Kolom Input 80"></label>
+          <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Periode Bulanan Mingguan Tahunan" aria-label="Label Periode Bulanan Mingguan Tahunan">Periode<select class="Kolom-Input mt-[5px] block h-10" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan Bulanan" aria-label="Pilihan Bulanan">Bulanan</option><option data-name="Pilihan Mingguan" aria-label="Pilihan Mingguan">Mingguan</option><option data-name="Pilihan Tahunan" aria-label="Pilihan Tahunan">Tahunan</option></select></label>
+          <button class="w-full h-[42px] rounded-full bg-brick hover:bg-brick-dark text-white text-[14px] font-bold" data-name="Tombol Simpan Batas" aria-label="Tombol Simpan Batas">Simpan Batas</button>
+        </div>
+      </section>
+    </div>
+    </div>
+  </main>
+</div>
+
+
+</div>
+<div class="Halaman hidden" data-page="laporan" data-name="Halaman Laporan dan Grafik" aria-label="Halaman Laporan dan Grafik">
+<div class="Label-Halaman hidden sticky top-0 z-40 bg-slate-950/90 text-white text-[11px] font-bold px-4 py-1.5 border-b border-white/15 backdrop-blur flex items-center justify-between" data-name="Pemisah Judul Halaman" aria-label="Pemisah Judul Halaman"><span data-name="Teks Laporan & Grafik (Halaman 5/6)" aria-label="Teks Laporan & Grafik (Halaman 5/6)">Laporan & Grafik (Halaman 5/6)</span><span class="text-slate-400" data-name="Teks KUROFIN" aria-label="Teks KUROFIN">KUROFIN</span></div>
+<div class="flex min-h-screen" data-name="Bingkai Halaman" aria-label="Bingkai Halaman">
+  <aside class="w-[230px] shrink-0 bg-cream-side border-r border-[#F0E3D3] min-h-screen px-3.5 pt-[22px]" aria-label="Sidebar" data-name="Sidebar">
+    <div class="flex items-center gap-2.5 px-0 mb-[28px]" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+      <div class="w-[38px] h-[38px] rounded-full bg-brick text-white text-[13px] font-bold flex items-center justify-center" data-name="Logo KF" aria-label="Logo KF">KF</div>
+      <div class="leading-tight" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+        <div class="text-[13px] font-bold text-ink" data-name="Blok KUROFIN" aria-label="Blok KUROFIN">KUROFIN</div>
+        <div class="text-[11.5px] text-ink-mute" data-name="Blok Personal Finance" aria-label="Blok Personal Finance">Personal Finance</div>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-[6px]" aria-label="Menu Navigasi" data-name="Menu Navigasi">
+      <a href="#dashboard" data-go="dashboard" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Dashboard" aria-label="Menu Dashboard">Dashboard</a>
+      <a href="#transaksi" data-go="transaksi" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Transaksi" aria-label="Menu Transaksi">Transaksi</a>
+      <a href="#kategori" data-go="kategori" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Kategori" aria-label="Menu Kategori">Kategori</a>
+      <a href="#batas-anggaran" data-go="batas-anggaran" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Batas Anggaran" aria-label="Menu Batas Anggaran">Batas Anggaran</a>
+      <a href="#laporan" data-go="laporan" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold bg-brick text-white" data-name="Menu Laporan & Grafik" aria-label="Menu Laporan & Grafik">Laporan &amp; Grafik</a>
+      <a href="#database" data-go="database" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Database & Profil" aria-label="Menu Database & Profil">Database &amp; Profil</a>
+    </nav>
+  </aside>
+  <main class="flex-1 min-w-0 px-[30px] pt-[28px] pb-10" aria-label="Area Konten Utama" data-name="Area Konten Utama">
+    <div class="max-w-[990px]" data-name="Blok Laporan & Grafik" aria-label="Blok Laporan & Grafik">
+    <header class="flex items-start justify-between gap-4 mb-3.5" aria-label="Header Halaman" data-name="Header Halaman">
+      <div data-name="Blok Laporan & Grafik" aria-label="Blok Laporan & Grafik">
+        <h1 class="text-[26px] leading-8 font-bold text-ink" data-name="Judul Halaman Laporan & Grafik" aria-label="Judul Halaman Laporan & Grafik">Laporan &amp; Grafik</h1>
+        <p class="text-[13px] text-ink-mute mt-0.5" data-name="Teks Lihat tren keuangan dan sebaran" aria-label="Teks Lihat tren keuangan dan sebaran">Lihat tren keuangan dan sebaran pengeluaran.</p>
+      </div>
+      <button class="h-10 px-[17px] rounded-2xl bg-brick hover:bg-brick-dark text-white text-[13px] font-bold whitespace-nowrap mt-[5px]" data-name="Tombol Ekspor Laporan" aria-label="Tombol Ekspor Laporan">Ekspor Laporan</button>
+    </header>
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-[14px]" aria-label="Grid Kartu Ringkasan" data-name="Grid Kartu Ringkasan">
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Pemasukan Nov Rp" aria-label="Kartu Pemasukan Nov Rp">
+        <div class="flex items-center justify-between" data-name="Baris Pemasukan Nov" aria-label="Baris Pemasukan Nov">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Pemasukan Nov" aria-label="Teks Pemasukan Nov">Pemasukan Nov</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-pos" data-name="Blok Rp 12.500.000" aria-label="Blok Rp 12.500.000">Rp 12.500.000</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Pengeluaran Nov Rp" aria-label="Kartu Pengeluaran Nov Rp">
+        <div class="flex items-center justify-between" data-name="Baris Pengeluaran Nov" aria-label="Baris Pengeluaran Nov">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Pengeluaran Nov" aria-label="Teks Pengeluaran Nov">Pengeluaran Nov</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABSklEQVR4AeyUS2oCURBFO1lBRvlMEwIZJZOMQr6DbCabCLgHFyMIIn7mOhM/U3XkBgQ9R+yHv+6mwZ611LW67q16Va9svIwK/pQNMhdcrqjBjlYJWMBHRa7o6hwNfjjkYotb/ATsWdYNbsj+A9cgze4QW+AeDEGwtAYeblGV7DYwxh2ZfBP2EXj4Bz5YUoN4IotM1ttM3jiGsby6h38hzEGwUw2cyIktcqcvZOuN5dWhIr2xvLqTTxV2cdjAoi4J7tKiN577QG8sr/4MpzeWV9+d3JXVydl7Tb1uB9KiMf4dxEV6Y3n1HpreWF4dKtg3T78gNHByuz5AustT1/X68iNytKQ8tQBX5Htcg3GXFvlDeRjUkcnb5B/lExjjks0Gqku+BiDtcOSNzfiuAD0u3Wzgf8kraU8gcyJycpkNchXkTS4bZG6s8BWtAQAA//+Tx+UiAAAABklEQVQDAHdyQjGEbmLIAAAAAElFTkSuQmCC" alt="Ikon Tren Naik" class="w-[17px] h-[17px] opacity-70 -scale-y-100" data-name="Ikon Tren Naik" aria-label="Ikon Tren Naik">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-neg" data-name="Blok Rp 4.350.000" aria-label="Blok Rp 4.350.000">Rp 4.350.000</div>
+      </div>
+      <div class="Kartu px-[18px] py-[18px] h-[88px]" data-name="Kartu Rasio Tabungan 65,2%" aria-label="Kartu Rasio Tabungan 65,2%">
+        <div class="flex items-center justify-between" data-name="Baris Rasio Tabungan" aria-label="Baris Rasio Tabungan">
+          <span class="text-[11px] uppercase tracking-wide text-ink-mute" data-name="Teks Rasio Tabungan" aria-label="Teks Rasio Tabungan">Rasio Tabungan</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABFUlEQVR4AcxUQQ5BMRAtiSvgCiJxBHYSW2zdwQmEtY0ziL0TWDgDcQYJVxDeqzamP9X4bQmZ1xltZ96fvEyr6su/nxI00cwaOAP3CJyQMwIckx2scDIBGkCMtZC0AByTBENz0oOvRAApqs1FQhLU5EGuWBLYmnsEMRogTRu1GOsIi4/ggv0UoxZzW8BHUMdhjAY2B+kvLXwEvJANf0/gG07b/YBBageh4VzmIOizCFAcTmw9hU7t4MZKIaQS7Ezx4nBy+8gllWCKIhvAN5wz7KtUAj7tfIHlcLIuseWSSsAaQUiCq7nZNT6LkwTvBCv7svLDtMAMJEFIMN79FAdc1ALDOyL7BLMvZBnfQWEtMLxDwP/Z8QAAAP//PAG6wQAAAAZJREFUAwApXUwxAi42CgAAAABJRU5ErkJggg==" alt="Ikon Dompet Saldo" class="w-[17px] h-[17px] opacity-70" data-name="Ikon Dompet Saldo" aria-label="Ikon Dompet Saldo">
+        </div>
+        <div class="mt-2 text-[24px] leading-7 font-bold text-ink" data-name="Blok 65,2%" aria-label="Blok 65,2%">65,2%</div>
+      </div>
+    </section>
+    <div class="mt-[15px] grid grid-cols-1 lg:grid-cols-[600px_1fr] gap-4 items-start" data-name="Susunan Grid" aria-label="Susunan Grid">
+      <section class="Kartu p-[18px] h-[366px]" aria-label="Bagian Pemasukan vs Pengeluaran (juta" data-name="Bagian Pemasukan vs Pengeluaran (juta">
+        <div class="flex items-center justify-between" data-name="Susunan Baris" aria-label="Susunan Baris">
+          <h2 class="text-[14px] font-bold" data-name="Judul Kartu Pemasukan vs Pengeluaran (juta Rp)" aria-label="Judul Kartu Pemasukan vs Pengeluaran (juta Rp)">Pemasukan vs Pengeluaran (juta Rp)</h2>
+          <div class="flex items-center gap-3 text-[11.5px] font-bold text-brick" data-name="Baris Pemasukan Pengeluaran" aria-label="Baris Pemasukan Pengeluaran"><span class="flex items-center gap-1" data-name="Teks Pemasukan" aria-label="Teks Pemasukan"><i class="w-2 h-2 rounded-[2px] bg-pos inline-block" data-name="Titik Warna" aria-label="Titik Warna"></i>Pemasukan</span><span class="flex items-center gap-1" data-name="Teks Pengeluaran" aria-label="Teks Pengeluaran"><i class="w-2 h-2 rounded-[2px] bg-neg inline-block" data-name="Titik Warna" aria-label="Titik Warna"></i>Pengeluaran</span></div>
+        </div>
+        <div class="relative mt-[62px] mx-[5px]" style="height:193px" data-name="Blok 16 12 8" aria-label="Blok 16 12 8">
+          <div class="absolute left-0 right-0 flex items-center" style="bottom:193.0px" data-name="Baris 16" aria-label="Baris 16"><span class="w-[36px] text-[10px] text-ink-mute" data-name="Teks 16" aria-label="Teks 16">16</span><span class="flex-1 border-t border-[#EFE3D3]" data-name="Ikon Teks" aria-label="Ikon Teks"></span></div>
+          <div class="absolute left-0 right-0 flex items-center" style="bottom:144.8px" data-name="Baris 12" aria-label="Baris 12"><span class="w-[36px] text-[10px] text-ink-mute" data-name="Teks 12" aria-label="Teks 12">12</span><span class="flex-1 border-t border-[#EFE3D3]" data-name="Ikon Teks" aria-label="Ikon Teks"></span></div>
+          <div class="absolute left-0 right-0 flex items-center" style="bottom:96.5px" data-name="Baris 8" aria-label="Baris 8"><span class="w-[36px] text-[10px] text-ink-mute" data-name="Teks 8" aria-label="Teks 8">8</span><span class="flex-1 border-t border-[#EFE3D3]" data-name="Ikon Teks" aria-label="Ikon Teks"></span></div>
+          <div class="absolute left-0 right-0 flex items-center" style="bottom:48.2px" data-name="Baris 4" aria-label="Baris 4"><span class="w-[36px] text-[10px] text-ink-mute" data-name="Teks 4" aria-label="Teks 4">4</span><span class="flex-1 border-t border-[#EFE3D3]" data-name="Ikon Teks" aria-label="Ikon Teks"></span></div>
+          <div class="absolute left-0 right-0 flex items-center" style="bottom:0.0px" data-name="Baris 0" aria-label="Baris 0"><span class="w-[36px] text-[10px] text-ink-mute" data-name="Teks 0" aria-label="Teks 0">0</span><span class="flex-1 border-t border-[#EFE3D3]" data-name="Ikon Teks" aria-label="Ikon Teks"></span></div>
+          <div class="absolute left-[36px] right-0 top-0 bottom-0 flex" data-name="Baris Jun Jul Agu" aria-label="Baris Jun Jul Agu">
+            <div class="flex-1 flex flex-col items-center" data-name="Kolom Jun" aria-label="Kolom Jun">
+              <div class="flex items-end gap-[3px] w-full justify-center" style="height:193px" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="w-[27px] rounded-[5px] bg-pos" style="height:132.7px" data-name="Blok Konten" aria-label="Blok Konten"></div><div class="w-[27px] rounded-[5px] bg-neg" style="height:62.7px" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+              <span class="mt-3 text-[10.5px] text-ink-mute" data-name="Teks Jun" aria-label="Teks Jun">Jun</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center" data-name="Kolom Jul" aria-label="Kolom Jul">
+              <div class="flex items-end gap-[3px] w-full justify-center" style="height:193px" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="w-[27px] rounded-[5px] bg-pos" style="height:142.3px" data-name="Blok Konten" aria-label="Blok Konten"></div><div class="w-[27px] rounded-[5px] bg-neg" style="height:49.5px" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+              <span class="mt-3 text-[10.5px] text-ink-mute" data-name="Teks Jul" aria-label="Teks Jul">Jul</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center" data-name="Kolom Agu" aria-label="Kolom Agu">
+              <div class="flex items-end gap-[3px] w-full justify-center" style="height:193px" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="w-[27px] rounded-[5px] bg-pos" style="height:144.8px" data-name="Blok Konten" aria-label="Blok Konten"></div><div class="w-[27px] rounded-[5px] bg-neg" style="height:57.9px" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+              <span class="mt-3 text-[10.5px] text-ink-mute" data-name="Teks Agu" aria-label="Teks Agu">Agu</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center" data-name="Kolom Sep" aria-label="Kolom Sep">
+              <div class="flex items-end gap-[3px] w-full justify-center" style="height:193px" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="w-[27px] rounded-[5px] bg-pos" style="height:150.8px" data-name="Blok Konten" aria-label="Blok Konten"></div><div class="w-[27px] rounded-[5px] bg-neg" style="height:51.9px" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+              <span class="mt-3 text-[10.5px] text-ink-mute" data-name="Teks Sep" aria-label="Teks Sep">Sep</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center" data-name="Kolom Okt" aria-label="Kolom Okt">
+              <div class="flex items-end gap-[3px] w-full justify-center" style="height:193px" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="w-[27px] rounded-[5px] bg-pos" style="height:150.8px" data-name="Blok Konten" aria-label="Blok Konten"></div><div class="w-[27px] rounded-[5px] bg-neg" style="height:60.3px" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+              <span class="mt-3 text-[10.5px] text-ink-mute" data-name="Teks Okt" aria-label="Teks Okt">Okt</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center" data-name="Kolom Nov" aria-label="Kolom Nov">
+              <div class="flex items-end gap-[3px] w-full justify-center" style="height:193px" data-name="Susunan Baris" aria-label="Susunan Baris"><div class="w-[27px] rounded-[5px] bg-pos" style="height:150.8px" data-name="Blok Konten" aria-label="Blok Konten"></div><div class="w-[27px] rounded-[5px] bg-neg" style="height:52.5px" data-name="Blok Konten" aria-label="Blok Konten"></div></div>
+              <span class="mt-3 text-[10.5px] text-ink-mute" data-name="Teks Nov" aria-label="Teks Nov">Nov</span>
+            </div>
+</div>
+      </div></section>
+      <section class="Kartu p-[18px]" aria-label="Bagian Rincian Kategori Nov 2026" data-name="Bagian Rincian Kategori Nov 2026">
+        <div class="flex items-center justify-between" data-name="Baris Rincian Kategori Nov" aria-label="Baris Rincian Kategori Nov">
+          <h2 class="text-[14px] font-bold" data-name="Judul Kartu Rincian Kategori" aria-label="Judul Kartu Rincian Kategori">Rincian Kategori</h2>
+          <span class="text-[12px] font-bold text-brick" data-name="Teks Nov 2026" aria-label="Teks Nov 2026">Nov 2026</span>
+        </div>
+        <div class="flex items-start gap-[18px] mt-[18px]" data-name="Susunan Baris" aria-label="Susunan Baris">
+          <div class="Grafik-Donat relative w-[142px] h-[142px] rounded-full shrink-0" data-name="Grafik Donat" aria-label="Grafik Donat">
+            <div class="absolute inset-[22px] rounded-full bg-white flex flex-col items-center justify-center text-[11px] font-bold text-ink-soft leading-snug" data-name="Kartu Total Rp 4,35" aria-label="Kartu Total Rp 4,35"><span data-name="Teks Total" aria-label="Teks Total">Total</span><span data-name="Teks Rp 4,35 jt" aria-label="Teks Rp 4,35 jt">Rp 4,35 jt</span></div>
+          </div>
+          <ul class="flex-1 min-w-0" data-name="Daftar Rincian Kategori" aria-label="Daftar Rincian Kategori">
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Tagihan Rp 1.500.000" aria-label="Item Tagihan Rp 1.500.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Tagihan" aria-label="Teks Tagihan"><span class="w-3 h-3 rounded-[3px]" style="background:#c2410c" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Tagihan</span><span class="font-bold text-ink" data-name="Teks Rp 1.500.000" aria-label="Teks Rp 1.500.000">Rp 1.500.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Makanan Rp 1.250.000" aria-label="Item Makanan Rp 1.250.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Makanan" aria-label="Teks Makanan"><span class="w-3 h-3 rounded-[3px]" style="background:#CA8A04" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Makanan</span><span class="font-bold text-ink" data-name="Teks Rp 1.250.000" aria-label="Teks Rp 1.250.000">Rp 1.250.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Belanja Rp 550.000" aria-label="Item Belanja Rp 550.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Belanja" aria-label="Teks Belanja"><span class="w-3 h-3 rounded-[3px]" style="background:#15803D" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Belanja</span><span class="font-bold text-ink" data-name="Teks Rp 550.000" aria-label="Teks Rp 550.000">Rp 550.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Hiburan Rp 450.000" aria-label="Item Hiburan Rp 450.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Hiburan" aria-label="Teks Hiburan"><span class="w-3 h-3 rounded-[3px]" style="background:#BE185D" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Hiburan</span><span class="font-bold text-ink" data-name="Teks Rp 450.000" aria-label="Teks Rp 450.000">Rp 450.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Transportasi Rp 320.000" aria-label="Item Transportasi Rp 320.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Transportasi" aria-label="Teks Transportasi"><span class="w-3 h-3 rounded-[3px]" style="background:#0E7490" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Transportasi</span><span class="font-bold text-ink" data-name="Teks Rp 320.000" aria-label="Teks Rp 320.000">Rp 320.000</span></li>
+          <li class="flex items-center justify-between gap-2 h-[26px] text-[14px]" data-name="Item Kesehatan Rp 280.000" aria-label="Item Kesehatan Rp 280.000"><span class="flex items-center gap-2.5 text-ink-soft" data-name="Teks Kesehatan" aria-label="Teks Kesehatan"><span class="w-3 h-3 rounded-[3px]" style="background:#6D28D9" data-name="Titik Warna Kategori" aria-label="Titik Warna Kategori"></span>Kesehatan</span><span class="font-bold text-ink" data-name="Teks Rp 280.000" aria-label="Teks Rp 280.000">Rp 280.000</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    </div>
+  </main>
+</div>
+
+
+</div>
+<div class="Halaman hidden" data-page="database" data-name="Halaman Database dan Profil" aria-label="Halaman Database dan Profil">
+<div class="Label-Halaman hidden sticky top-0 z-40 bg-slate-950/90 text-white text-[11px] font-bold px-4 py-1.5 border-b border-white/15 backdrop-blur flex items-center justify-between" data-name="Pemisah Judul Halaman" aria-label="Pemisah Judul Halaman"><span data-name="Teks Database & Profil (Halaman 6/6)" aria-label="Teks Database & Profil (Halaman 6/6)">Database & Profil (Halaman 6/6)</span><span class="text-slate-400" data-name="Teks KUROFIN" aria-label="Teks KUROFIN">KUROFIN</span></div>
+<div class="flex min-h-screen" data-name="Bingkai Halaman" aria-label="Bingkai Halaman">
+  <aside class="w-[230px] shrink-0 bg-cream-side border-r border-[#F0E3D3] min-h-screen px-3.5 pt-[22px]" aria-label="Sidebar" data-name="Sidebar">
+    <div class="flex items-center gap-2.5 px-0 mb-[28px]" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+      <div class="w-[38px] h-[38px] rounded-full bg-brick text-white text-[13px] font-bold flex items-center justify-center" data-name="Logo KF" aria-label="Logo KF">KF</div>
+      <div class="leading-tight" data-name="Logo Brand KUROFIN" aria-label="Logo Brand KUROFIN">
+        <div class="text-[13px] font-bold text-ink" data-name="Blok KUROFIN" aria-label="Blok KUROFIN">KUROFIN</div>
+        <div class="text-[11.5px] text-ink-mute" data-name="Blok Personal Finance" aria-label="Blok Personal Finance">Personal Finance</div>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-[6px]" aria-label="Menu Navigasi" data-name="Menu Navigasi">
+      <a href="#dashboard" data-go="dashboard" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Dashboard" aria-label="Menu Dashboard">Dashboard</a>
+      <a href="#transaksi" data-go="transaksi" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Transaksi" aria-label="Menu Transaksi">Transaksi</a>
+      <a href="#kategori" data-go="kategori" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Kategori" aria-label="Menu Kategori">Kategori</a>
+      <a href="#batas-anggaran" data-go="batas-anggaran" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Batas Anggaran" aria-label="Menu Batas Anggaran">Batas Anggaran</a>
+      <a href="#laporan" data-go="laporan" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold text-ink-soft hover:bg-[#f5e8d6]" data-name="Menu Laporan & Grafik" aria-label="Menu Laporan & Grafik">Laporan &amp; Grafik</a>
+      <a href="#database" data-go="database" class="flex items-center h-10 px-3 rounded-full text-[14px] font-bold bg-brick text-white" data-name="Menu Database & Profil" aria-label="Menu Database & Profil">Database &amp; Profil</a>
+    </nav>
+  </aside>
+  <main class="flex-1 min-w-0 px-[30px] pt-[28px] pb-10" aria-label="Area Konten Utama" data-name="Area Konten Utama">
+    <div class="max-w-[990px]" data-name="Blok Database & Profil" aria-label="Blok Database & Profil">
+    <header class="flex items-start justify-between gap-4 mb-3.5" aria-label="Header Halaman" data-name="Header Halaman">
+      <div data-name="Blok Database & Profil" aria-label="Blok Database & Profil">
+        <h1 class="text-[26px] leading-8 font-bold text-ink" data-name="Judul Halaman Database & Profil" aria-label="Judul Halaman Database & Profil">Database &amp; Profil</h1>
+        <p class="text-[13px] text-ink-mute mt-0.5" data-name="Teks Atur profil dan amankan data" aria-label="Teks Atur profil dan amankan data">Atur profil dan amankan data lokal lu.</p>
+      </div>
+      <button class="h-10 px-5 rounded-2xl bg-brick hover:bg-brick-dark text-white text-[13px] font-bold whitespace-nowrap mt-[5px]" data-name="Tombol Cadangkan Sekarang" aria-label="Tombol Cadangkan Sekarang">Cadangkan Sekarang</button>
+    </header>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start" data-name="Susunan Grid" aria-label="Susunan Grid">
+      <section class="Kartu p-[18px]" aria-label="Bagian Profil" data-name="Bagian Profil">
+        <h2 class="text-[14px] font-bold" data-name="Judul Kartu Profil" aria-label="Judul Kartu Profil">Profil</h2>
+        <div class="flex items-center gap-3.5 mt-[18px] mb-2.5" data-name="Baris KF Pengguna KuroFin" aria-label="Baris KF Pengguna KuroFin">
+          <div class="w-16 h-16 rounded-full bg-brick text-white text-[21px] font-bold flex items-center justify-center" data-name="Logo KF" aria-label="Logo KF">KF</div>
+          <div data-name="Blok Pengguna KuroFin Akun" aria-label="Blok Pengguna KuroFin Akun"><div class="text-[14px] font-bold" data-name="Blok Pengguna KuroFin" aria-label="Blok Pengguna KuroFin">Pengguna KuroFin</div><div class="text-[13px] text-ink-soft" data-name="Blok Akun lokal tanpa" aria-label="Blok Akun lokal tanpa">Akun lokal &middot; tanpa internet</div></div>
+        </div>
+        <div class="space-y-3" data-name="Blok Nama tampilan Mata" aria-label="Blok Nama tampilan Mata">
+          <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Nama tampilan" aria-label="Label Nama tampilan">Nama tampilan<input type="text" value="Pengguna KuroFin" class="Kolom-Input mt-[5px] block" data-name="Kolom Input Pengguna KuroFin" aria-label="Kolom Input Pengguna KuroFin"></label>
+          <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Mata uang Rupiah (IDR) Dolar" aria-label="Label Mata uang Rupiah (IDR) Dolar">Mata uang<select class="Kolom-Input mt-[5px] block" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan Rupiah (IDR)" aria-label="Pilihan Rupiah (IDR)">Rupiah (IDR)</option><option data-name="Pilihan Dolar AS (USD)" aria-label="Pilihan Dolar AS (USD)">Dolar AS (USD)</option></select></label>
+          <label class="block text-[11.5px] font-bold text-ink-soft" data-name="Label Format tanggal DD/MM/YYYY MM/DD/YYYY" aria-label="Label Format tanggal DD/MM/YYYY MM/DD/YYYY">Format tanggal<select class="Kolom-Input mt-[5px] block" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan DD/MM/YYYY" aria-label="Pilihan DD/MM/YYYY">DD/MM/YYYY</option><option data-name="Pilihan MM/DD/YYYY" aria-label="Pilihan MM/DD/YYYY">MM/DD/YYYY</option><option data-name="Pilihan YYYY-MM-DD" aria-label="Pilihan YYYY-MM-DD">YYYY-MM-DD</option></select></label>
+        </div>
+        <div class="flex items-center justify-between h-[42px] border-b border-[#EFE3D3] mt-3 text-[13.5px]" data-name="Baris Kunci aplikasi dengan" aria-label="Baris Kunci aplikasi dengan"><span data-name="Teks Kunci aplikasi dengan PIN" aria-label="Teks Kunci aplikasi dengan PIN">Kunci aplikasi dengan PIN</span>
+          <button type="button" class="w-11 h-6 rounded-full bg-cream-track relative" aria-label="Tombol" data-name="Tombol"><span class="absolute top-[3px] left-[3px] w-[18px] h-[18px] rounded-full bg-ink" data-name="Badge Status" aria-label="Badge Status"></span></button></div>
+        <div class="flex items-center justify-between h-[42px] border-b border-[#EFE3D3] text-[13.5px]" data-name="Baris Peringatan batas" aria-label="Baris Peringatan batas"><span data-name="Teks Peringatan batas anggaran" aria-label="Teks Peringatan batas anggaran">Peringatan batas anggaran</span>
+          <button type="button" class="w-11 h-6 rounded-full bg-brick relative" aria-label="Tombol" data-name="Tombol"><span class="absolute top-[3px] right-[3px] w-[18px] h-[18px] rounded-full bg-white" data-name="Badge Status" aria-label="Badge Status"></span></button></div>
+        <button class="w-full h-10 mt-3 rounded-full bg-brick hover:bg-brick-dark text-white text-[14px] font-bold" data-name="Tombol Simpan Profil" aria-label="Tombol Simpan Profil">Simpan Profil</button>
+      </section>
+      <div class="space-y-3.5" data-name="Blok Database Offline Berkas" aria-label="Blok Database Offline Berkas">
+        <section class="Kartu p-[18px]" aria-label="Bagian Database Offline Berkas" data-name="Bagian Database Offline Berkas">
+          <div class="flex items-center justify-between mb-2.5" data-name="Baris Database Offline" aria-label="Baris Database Offline"><h2 class="text-[14px] font-bold" data-name="Judul Kartu Database" aria-label="Judul Kartu Database">Database</h2><span class="text-[12px] font-bold text-brick" data-name="Teks Offline" aria-label="Teks Offline">Offline</span></div>
+          <div class="flex items-center justify-between h-[41px] border-b border-[#EFE3D3] text-[13.5px]" data-name="Baris Berkas kurofin.db" aria-label="Baris Berkas kurofin.db"><span class="text-ink-soft" data-name="Teks Berkas" aria-label="Teks Berkas">Berkas</span><span class="font-bold" data-name="Teks kurofin.db" aria-label="Teks kurofin.db">kurofin.db</span></div>
+          <div class="flex items-center justify-between h-[41px] border-b border-[#EFE3D3] text-[13.5px]" data-name="Baris Ukuran 2,4 MB" aria-label="Baris Ukuran 2,4 MB"><span class="text-ink-soft" data-name="Teks Ukuran" aria-label="Teks Ukuran">Ukuran</span><span class="font-bold" data-name="Teks 2,4 MB" aria-label="Teks 2,4 MB">2,4 MB</span></div>
+          <div class="flex items-center justify-between h-[41px] border-b border-[#EFE3D3] text-[13.5px]" data-name="Baris Jumlah transaksi 8" aria-label="Baris Jumlah transaksi 8"><span class="text-ink-soft" data-name="Teks Jumlah transaksi" aria-label="Teks Jumlah transaksi">Jumlah transaksi</span><span class="font-bold" data-name="Teks 8" aria-label="Teks 8">8</span></div>
+          <div class="flex items-center justify-between h-[41px] border-b border-[#EFE3D3] text-[13.5px]" data-name="Baris Cadangan terakhir" aria-label="Baris Cadangan terakhir"><span class="text-ink-soft" data-name="Teks Cadangan terakhir" aria-label="Teks Cadangan terakhir">Cadangan terakhir</span><span class="font-bold" data-name="Teks 08/11/2026" aria-label="Teks 08/11/2026">08/11/2026</span></div>
+          <div class="flex flex-wrap gap-2 mt-3.5" data-name="Baris Cadangkan Pulihkan" aria-label="Baris Cadangkan Pulihkan">
+            <button class="h-10 px-[18px] rounded-full bg-brick hover:bg-brick-dark text-white text-[13.5px] font-bold" data-name="Tombol Cadangkan" aria-label="Tombol Cadangkan">Cadangkan</button>
+            <button class="h-10 px-[18px] rounded-full border border-[#EBDDCB] text-brick text-[13.5px] font-bold hover:bg-cream-soft" data-name="Tombol Pulihkan" aria-label="Tombol Pulihkan">Pulihkan</button>
+            <button class="h-10 px-[18px] rounded-full border border-[#EBDDCB] text-brick text-[13.5px] font-bold hover:bg-cream-soft" data-name="Tombol Ekspor CSV" aria-label="Tombol Ekspor CSV">Ekspor CSV</button>
+          </div>
+        </section>
+        <section class="p-[18px] rounded-3xl bg-white border border-neg" aria-label="Bagian Zona Berbahaya" data-name="Bagian Zona Berbahaya">
+          <h2 class="text-[14px] font-bold text-neg" data-name="Judul Kartu Zona Berbahaya" aria-label="Judul Kartu Zona Berbahaya">Zona Berbahaya</h2>
+          <p class="mt-2.5 text-[13.5px] text-ink-soft leading-snug" data-name="Teks Menghapus semua transaksi, kategori," aria-label="Teks Menghapus semua transaksi, kategori,">Menghapus semua transaksi, kategori, dan batas anggaran dari perangkat ini. Tindakan ini tidak bisa dibatalkan.</p>
+          <button class="h-10 px-[18px] mt-3.5 rounded-full border border-neg text-neg text-[13.5px] font-bold hover:bg-red-50" data-name="Tombol Reset Seluruh Data" aria-label="Tombol Reset Seluruh Data">Reset Seluruh Data</button>
+        </section>
+      </div>
+    </div>
+    </div>
+  </main>
+</div>
+
+</div>
+
+
+
+
+<div id="Notifikasi-Pesan" class="fixed top-4 right-4 z-[60] rounded-xl bg-slate-900 text-white border border-white/15 px-4 py-2.5 text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200" data-name="Notifikasi Pesan" aria-label="Notifikasi Pesan"></div>
+<div id="Popup-Formulir" class="hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm items-center justify-center p-4" data-name="Popup Formulir" aria-label="Popup Formulir">
+  <div class="w-full max-w-md rounded-2xl bg-slate-900 text-white border border-white/15 p-5 shadow-2xl" data-name="Kartu Form Baru Nama" aria-label="Kartu Form Baru Nama">
+    <div class="flex items-center justify-between mb-4" data-name="Baris Form Baru" aria-label="Baris Form Baru">
+      <h3 id="Judul-Popup" class="text-base font-bold" data-name="Judul Kartu Form Baru" aria-label="Judul Kartu Form Baru">Form Baru</h3>
+      <button type="button" id="Tombol-Tutup-Popup" class="w-8 h-8 rounded-lg hover:bg-white/10 text-lg leading-none" data-name="Tombol" aria-label="Tombol">&times;</button>
+    </div>
+    <form onsubmit="event.preventDefault(); document.getElementById('Popup-Formulir').classList.add('hidden'); document.getElementById('Popup-Formulir').classList.remove('flex'); document.getElementById('Notifikasi-Pesan').textContent='Data tersimpan (preview lokal)'; document.getElementById('Notifikasi-Pesan').classList.remove('opacity-0','pointer-events-none'); setTimeout(function(){document.getElementById('Notifikasi-Pesan').classList.add('opacity-0','pointer-events-none');},2200);" class="space-y-3 text-xs" data-name="Formulir" aria-label="Formulir">
+      <div data-name="Blok Nama / Keterangan" aria-label="Blok Nama / Keterangan"><label class="block text-slate-300 mb-1" data-name="Label Nama / Keterangan" aria-label="Label Nama / Keterangan">Nama / Keterangan</label><input type="text" required placeholder="Contoh: Makan Siang" class="w-full rounded-lg bg-slate-800 border border-white/15 px-3 py-2 text-white outline-none focus:border-indigo-500" data-name="Kolom Input Contoh Makan Siang" aria-label="Kolom Input Contoh Makan Siang"></div>
+      <div class="grid grid-cols-2 gap-3" data-name="Susunan Grid" aria-label="Susunan Grid">
+        <div data-name="Blok Kategori Makanan" aria-label="Blok Kategori Makanan"><label class="block text-slate-300 mb-1" data-name="Label Kategori" aria-label="Label Kategori">Kategori</label><select class="w-full rounded-lg bg-slate-800 border border-white/15 px-3 py-2 text-white" data-name="Dropdown Pilihan" aria-label="Dropdown Pilihan"><option data-name="Pilihan Makanan" aria-label="Pilihan Makanan">Makanan</option><option data-name="Pilihan Transportasi" aria-label="Pilihan Transportasi">Transportasi</option><option data-name="Pilihan Tagihan" aria-label="Pilihan Tagihan">Tagihan</option><option data-name="Pilihan Belanja" aria-label="Pilihan Belanja">Belanja</option><option data-name="Pilihan Gaji" aria-label="Pilihan Gaji">Gaji</option></select></div>
+        <div data-name="Blok Nominal (Rp)" aria-label="Blok Nominal (Rp)"><label class="block text-slate-300 mb-1" data-name="Label Nominal (Rp)" aria-label="Label Nominal (Rp)">Nominal (Rp)</label><input type="number" required placeholder="150000" class="w-full rounded-lg bg-slate-800 border border-white/15 px-3 py-2 text-white outline-none focus:border-indigo-500" data-name="Kolom Input 150000" aria-label="Kolom Input 150000"></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2" data-name="Baris Batal Simpan" aria-label="Baris Batal Simpan">
+        <button type="button" onclick="document.getElementById('Popup-Formulir').classList.add('hidden');document.getElementById('Popup-Formulir').classList.remove('flex');" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 font-semibold" data-name="Tombol Batal" aria-label="Tombol Batal">Batal</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold" data-name="Tombol Simpan" aria-label="Tombol Simpan">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+<div id="Panel-Navigasi-Desain" class="fixed bottom-3 right-3 z-50 flex flex-wrap items-center gap-1 rounded-2xl bg-slate-900/92 text-white backdrop-blur border border-white/15 px-2.5 py-1.5 shadow-2xl text-[11px] font-semibold max-w-[95vw]" data-name="Panel Kontrol Halaman dan Tema" aria-label="Panel Kontrol Halaman dan Tema">
+  <span class="px-1 text-slate-400 hidden sm:inline" data-name="Teks Halaman" aria-label="Teks Halaman">Halaman:</span>
+  <button type="button" data-set-page="dashboard" class="Tombol-Halaman px-2 py-1 rounded-lg bg-indigo-600 text-white" data-name="Tombol Dashboard" aria-label="Tombol Dashboard">Dashboard</button>
+  <button type="button" data-set-page="transaksi" class="Tombol-Halaman px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200" data-name="Tombol Transaksi" aria-label="Tombol Transaksi">Transaksi</button>
+  <button type="button" data-set-page="kategori" class="Tombol-Halaman px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200" data-name="Tombol Kategori" aria-label="Tombol Kategori">Kategori</button>
+  <button type="button" data-set-page="batas-anggaran" class="Tombol-Halaman px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200" data-name="Tombol Anggaran" aria-label="Tombol Anggaran">Anggaran</button>
+  <button type="button" data-set-page="laporan" class="Tombol-Halaman px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200" data-name="Tombol Laporan" aria-label="Tombol Laporan">Laporan</button>
+  <button type="button" data-set-page="database" class="Tombol-Halaman px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200" data-name="Tombol Database" aria-label="Tombol Database">Database</button>
+  <button type="button" data-set-page="all" class="Tombol-Halaman px-2 py-1 rounded-lg hover:bg-white/10 text-amber-300" data-name="Tombol Semua (6)" aria-label="Tombol Semua (6)">Semua (6)</button>
+  <button type="button" id="Tombol-Mode-Figma" title="Tampilkan semua halaman tanpa panel mengambang untuk import ke Figma" class="px-2 py-1 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white" data-name="Tombol Siap Figma" aria-label="Tombol Siap Figma">Siap Figma</button>
+  <button type="button" id="Tombol-Tutup-Panel" title="Sembunyikan" class="ml-0.5 w-6 h-6 rounded-lg hover:bg-white/15 text-slate-300 flex items-center justify-center" data-name="Tombol" aria-label="Tombol">&times;</button>
+</div>
+<button type="button" id="Tombol-Buka-Panel" class="hidden fixed bottom-3 right-3 z-50 rounded-full bg-slate-900/85 text-white border border-white/15 px-3 py-1.5 text-[11px] font-semibold shadow-lg hover:bg-slate-800" data-name="Tombol Menu Halaman" aria-label="Tombol Menu Halaman">Menu Halaman</button>
+
+<script>
+(function(){
+  var curPage = 'dashboard';
+  function render() {
+    var isAll = curPage === 'all';
+    document.querySelectorAll('.Halaman').forEach(function(el){
+      el.classList.toggle('hidden', !isAll && el.getAttribute('data-page') !== curPage);
+      var hdr = el.querySelector('.Label-Halaman');
+      if (hdr) hdr.classList.toggle('hidden', !isAll);
+    });
+    document.querySelectorAll('.Tombol-Halaman').forEach(function(b){
+      var act = b.getAttribute('data-set-page') === curPage;
+      var isA = b.getAttribute('data-set-page') === 'all';
+      b.className = 'Tombol-Halaman px-2 py-1 rounded-lg ' + (act ? 'bg-indigo-600 text-white' : (isA ? 'hover:bg-white/10 text-amber-300' : 'hover:bg-white/10 text-slate-200'));
+    });
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  document.addEventListener('click', function(e){
+    var pb = e.target.closest('[data-set-page]');
+    if (pb) { curPage = pb.getAttribute('data-set-page'); render(); return; }
+    var go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); curPage = go.getAttribute('data-go'); render(); history.replaceState(null,'','#'+curPage); return; }
+    var mb = e.target.closest('[data-menubtn]');
+    if (mb) {
+      var sb = document.getElementById(mb.getAttribute('data-menubtn'));
+      if (sb) { sb.classList.toggle('hidden'); sb.classList.toggle('flex'); }
+    }
+  });
+  var mf = document.getElementById('Tombol-Mode-Figma');
+  if (mf) mf.addEventListener('click', function(){
+    curPage = 'all';
+    render();
+    document.getElementById('Panel-Navigasi-Desain').classList.add('hidden');
+    document.getElementById('Tombol-Buka-Panel').classList.remove('hidden');
+  });
+  if (new URLSearchParams(location.search).get('figma') === '1') {
+    curPage = 'all';
+    render();
+    document.getElementById('Panel-Navigasi-Desain').classList.add('hidden');
+    document.getElementById('Tombol-Buka-Panel').classList.add('hidden');
+  }
+  document.getElementById('Tombol-Tutup-Panel').addEventListener('click', function(){
+    document.getElementById('Panel-Navigasi-Desain').classList.add('hidden');
+    document.getElementById('Tombol-Buka-Panel').classList.remove('hidden');
+  });
+  document.getElementById('Tombol-Buka-Panel').addEventListener('click', function(){
+    document.getElementById('Panel-Navigasi-Desain').classList.remove('hidden');
+    document.getElementById('Tombol-Buka-Panel').classList.add('hidden');
+  });
+  document.getElementById('Tombol-Tutup-Popup').addEventListener('click', function(){
+    document.getElementById('Popup-Formulir').classList.add('hidden');
+    document.getElementById('Popup-Formulir').classList.remove('flex');
+  });
+  var h = (location.hash || '').replace('#','');
+  if (h === 'all' || (h && document.querySelector('.Halaman[data-page="'+h+'"]'))) curPage = h;
+  render();
+  
+  // Sub-tabs (Laporan Ringkasan / Grafik / Detail Laporan)
+  document.addEventListener('click', function(e){
+    var lt = e.target.closest('[data-tab-laporan]');
+    if (lt) {
+      var page = lt.closest('.Halaman');
+      var v = lt.getAttribute('data-tab-laporan');
+      page.querySelectorAll('[data-tab-laporan]').forEach(function(b){
+        var act = b === lt;
+        b.className = 'Tab-Laporan px-5 py-1.5 rounded-md text-[10px] ' + (act ? 'bg-gradient-to-r from-[#5a46e8] to-[#6d5cf5] font-semibold text-white' : 'text-[#d9d6ff] hover:bg-white/5');
+      });
+      var det = page.querySelector('[data-lpanel="detail"]');
+      var sec = page.querySelector('section');
+      if (det && sec) {
+        if (v === 'detail') { det.classList.remove('hidden'); sec.classList.add('hidden'); }
+        else { det.classList.add('hidden'); sec.classList.remove('hidden'); }
+      }
+      return;
+    }
+    var dt = e.target.closest('[data-dbtab]');
+    if (dt) {
+      var page = dt.closest('.Halaman');
+      page.querySelectorAll('[data-dbtab]').forEach(function(b){
+        b.className = 'w-full text-left block py-[11px] border-b border-[#d3e2f4] text-[14px] font-bold ' + (b === dt ? 'text-[#0369a1]' : 'text-[#4a5b78] hover:text-[#0369a1]');
+      });
+      showToast('Bagian ' + dt.textContent.trim() + ' aktif');
+      return;
+    }
+    var act = e.target.closest('[data-action]');
+    if (act) {
+      e.preventDefault();
+      var kind = act.getAttribute('data-action');
+      var lbl = act.getAttribute('data-label') || act.textContent.trim();
+      if (kind === 'modal') openQuickModal(lbl);
+      else showToast(lbl + ' berhasil diproses');
+      return;
+    }
+    var btn = e.target.closest('button:not([data-go]):not([data-set-theme]):not([data-set-page]):not([data-menubtn]):not(#Tombol-Tutup-Panel):not(#Tombol-Buka-Panel):not(#Tombol-Tutup-Popup)');
+    if (btn && btn.closest('.Halaman')) {
+      var txt = btn.textContent.trim();
+      if (/^(Bulan Ini|3 Bulan|Tahun Ini)$/i.test(txt) && btn.parentElement) {
+        var isDark = !!btn.closest('#Tema-1, #Tema-2');
+        Array.from(btn.parentElement.children).forEach(function(sib){
+          if (sib.tagName === 'BUTTON') {
+            if (btn.closest('#Tema-4, [class*="c2410c"], .bg-brick')) {
+              sib.classList.toggle('bg-white', sib === btn);
+              sib.classList.toggle('text-[#973309]', sib === btn);
+            } else {
+              sib.className = 'px-4 py-2 rounded-full ' + (sib === btn ? 'bg-[#0369a1] text-white' : 'text-[#5b6b85]');
+            }
+          }
+        });
+      } else if (/^(Simpan|Cadangkan|Pulihkan|Ekspor|Reset|Ubah|Hapus|\+ )/i.test(txt)) {
+        if (/^(\+ |Tambah|Ubah Profil)/i.test(txt)) openQuickModal(txt);
+        else showToast(txt + ' (demo lokal)');
+      }
+    }
+  });
+
+  // Live filter on Transaksi tables
+  document.addEventListener('input', function(e){
+    var inp = e.target;
+    var page = inp.closest('.Halaman[data-page="transaksi"]');
+    if (!page) return;
+    var q = '';
+    page.querySelectorAll('input[type="text"], input:not([type])').forEach(function(i){ q = (i.value || '').toLowerCase().trim(); });
+    page.querySelectorAll('tbody tr').forEach(function(tr){
+      tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+    });
+  });
+
+  function showToast(msg) {
+    var el = document.getElementById('Notifikasi-Pesan');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('opacity-0', 'pointer-events-none');
+    clearTimeout(window._kt);
+    window._kt = setTimeout(function(){ el.classList.add('opacity-0', 'pointer-events-none'); }, 2200);
+  }
+
+  function openQuickModal(title) {
+    var m = document.getElementById('Popup-Formulir');
+    var t = document.getElementById('Judul-Popup');
+    if (!m || !t) return;
+    t.textContent = title;
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+
+})();
+</script>
+</body>
+</html>

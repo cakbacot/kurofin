@@ -1,0 +1,24 @@
+# OS & System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build & Runtime (Java / NetBeans / SQLite)
+*.class
+*.jar
+*.war
+build/
+dist/
+target/
+nbproject/private/
+*.db
+*.sqlite
+*.log
+*.tmp
